@@ -176,6 +176,7 @@ lemma map_def :
   unfold map
   exact exists_eq.choose_spec
 
+/-- Functorial composition of exact functor maps on total cohomology classes. -/
 lemma map_map (Θ : (C' ⥤ Ab) ⥤ AbFunctor A) [IsExactFunctor (C' := A) Θ] (x : TotalH N F) :
     map Θ (map Φ x) = map (Φ ⋙ Θ) x := by aesop (add simp mapExactFunctor_mapExactFunctor)
 
@@ -186,6 +187,7 @@ def mapThenComp {K : AbFunctor C'} (u : TotalH (Φ F) K) : TotalH N F →+ Total
 
 variable {Φ Ψ} {x : TotalH M N} (r : R) (y : TotalH N F)
 
+/-- Associativity of the Yoneda cup product: `(x · y) · z = x · (y · z)`. -/
 lemma comp_assoc (y : TotalH N F) (z : TotalH F G) : comp (comp x y) z = comp x (comp y z) := by
   -- Both sides are additive in each variable, so reduce to homogeneous classes.
   induction z using DirectSum.induction_on with
@@ -215,6 +217,7 @@ lemma map_of (x : H N F a) :
       DirectSum.of (H (Φ.obj N) (Φ.obj F)) a (x.mapExactFunctor Φ) := by
   simp [map_def]
 
+/-- Pushing forward the cohomology class of a homomorphism `f` along an exact functor `Φ`. -/
 lemma map_homClass : map Φ (homClass f) = homClass (Φ.map f) := by simp [mapExactFunctor_mk₀]
 
 lemma map_comp : map Φ (comp x y) = comp (map Φ x) (map Φ y) := by
