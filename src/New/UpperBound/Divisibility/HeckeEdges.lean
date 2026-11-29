@@ -93,6 +93,7 @@ coordinates with `q`. -/
 def latticeGL (q : n ≃ Fin k) (v : FinPlace E) : GL (Fin k) (valuationRingAt v) →* GL n E :=
   (GeneralLinearGroup.map (valuationRingAt v).subtype).comp (reindexGL q.symm).toMonoidHom
 
+/-- Component evaluation for the reindexed lattice general linear group action. -/
 lemma latticeGL_apply (q : n ≃ Fin k) (v : FinPlace E) (g : GL (Fin k) (valuationRingAt v))
     (i j : n) : latticeGL q v g i j = g (q i) (q j) := rfl
 
@@ -119,10 +120,12 @@ def blockScaling (q : n ≃ Fin k) (p r : ℕ) [Fact p.Prime] : GL n E :=
 
 variable {p r : ℕ} [Fact p.Prime] {l : FinPlace E}
 
+/-- Explicit diagonal matrix representation of block scaling operators at prime `p`. -/
 lemma coe_blockScaling (q : n ≃ Fin k) :
     (blockScaling E q p r).val = diagonal fun i : n ↦ if q i < r then (p : E) else 1 := by
   simp [blockScaling, apply_ite Units.val]
 
+/-- Explicit diagonal inverse formula for block scaling operators. -/
 lemma coe_blockScaling_inv (q : n ≃ Fin k) :
     (blockScaling E q p r)⁻¹.val = diagonal fun i : n ↦ if q i < r then (p : E)⁻¹ else 1 := by
   simp [blockScaling, ← map_inv, apply_ite Units.val, apply_ite Inv.inv]
@@ -225,6 +228,8 @@ def edgeStep (q : n ≃ Fin k) (p r : ℕ) [Fact p.Prime] {l : FinPlace E} (g : 
 variable {p r : ℕ} [Fact p.Prime] {l : FinPlace E}
 
 omit [Fact p.Prime] in
+/-- Prime element ideal containment from normalized valuation. If the valuation of `p` at `l`
+equals `exp(-1)`, then `p` lies in the maximal prime ideal `l.asIdeal`. -/
 lemma natCast_mem_of_valuation_eq (hp : l.valuation E p = exp (-1)) : (p : 𝓞 E) ∈ l.asIdeal :=
   (l.valuation_lt_one_iff_mem (K := E) p).1 (hp.trans_lt (exp_lt_exp.2 (by norm_num)))
 
