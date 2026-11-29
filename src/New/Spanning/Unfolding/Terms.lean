@@ -483,17 +483,23 @@ lemma tailScale_pow_mul_identitySecondMoment_le [S.IsAdmissible] :
 
 lemma two_le_M : 2 ≤ S.M := by simp [two_le_iff, Nat.Prime.ne_one, Nat.Prime.ne_zero]
 
+/-- Lower bound on the scale parameter `b`. Since `S.b ≥ 1000`, it is strictly bounded below by 2. -/
 lemma two_le_b : 2 ≤ S.b := by linarith [S.thousand_le_b]
 
+/-- Strict positivity of the base scale parameter `S.b`. -/
 lemma b_pos : 0 < S.b := by linarith [S.thousand_le_b]
 
+/-- Lower bound on the tail scale factor. The tail truncation scale `S.tailScale` is at least 2. -/
 lemma two_le_tailScale : 2 ≤ S.tailScale :=
   two_le_b.trans (by simpa using pow_le_tailScale (S := S) (e := 1) NeZero.one_le)
 
+/-- Positivity bound: the tail scale factor is at least 1. -/
 lemma one_le_tailScale : 1 ≤ S.tailScale := one_le_two.trans two_le_tailScale
 
+/-- Non-negativity of the identity second moment in the spectral unfolding decomposition. -/
 lemma identitySecondMoment_nonneg : 0 ≤ S.identitySecondMoment := by simp [identitySecondMoment]
 
+/-- Non-negativity of the main term second moment in the automorphic spectral expansion. -/
 lemma mainSecondMoment_nonneg : 0 ≤ S.mainSecondMoment :=
   div_nonneg (sq_nonneg _) (mul_pos S.besselDegree_pos (mass_pos ..)).le
 
