@@ -1,20 +1,5 @@
 module
 
-/-!
-# Elementary Divisor Theorem and Matrix Congruences
-
-This module develops the theory of elementary divisors, Smith normal form variants,
-and matrix congruences over valuation rings and Dedekind domains, establishing
-uniform bounds on congruence precision and multinomial exponents.
-
-## Main Results
-
-* `mem_valuedIn`: characterization of functions taking values in a specified submodule.
-* `regroup_apply`, `regroup_surjective`: functorial properties of index regrouping maps.
-* `edgewise_mul`: multiplicativity of block-diagonal edgewise matrix constructions.
-* `four_le_mul`: lower bounds on degree-rank products in large degree regimes.
--/
-
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -138,8 +123,6 @@ variable (X) in
 def valuedIn (C : Submodule O (I → O)) : Submodule O (X × I → O) :=
   ⨅ x : X, C.comap (LinearMap.funLeft O O (Prod.mk x))
 
-/-- Characterization of functions in the valued submodule. A function `φ : X × I → O` lies
-in `valuedIn X C` if and only if for every element `x : X`, the slice `i ↦ φ (x, i)` belongs to `C`. -/
 lemma mem_valuedIn {C : Submodule O (I → O)} {φ : X × I → O} :
     φ ∈ valuedIn X C ↔ ∀ x : X, (fun i : I ↦ φ (x, i)) ∈ C := mem_iInf _
 
@@ -294,8 +277,8 @@ variable {O X H Ed I L : Type*} [CommRing O] [DecidableEq Ed]
 def regroup (J : I ≃ L × H) : ((H × X) × L → O) →ₗ[O] X → I → O :=
   LinearMap.pi fun x : X ↦ LinearMap.funLeft O O fun i : I ↦ (((J i).2, x), (J i).1)
 
-/-- Pointwise evaluation law for the index regrouping isomorphism. Evaluating `regroup J F`
-at `(x, i)` rearranges coordinate arguments into `(((J i).2, x), (J i).1)`. -/
+/-- Pointwise evaluation law for the index regrouping linear map: evaluating `regroup J F`
+at `(x, i)` evaluates `F` at `(((J i).2, x), (J i).1)`. -/
 lemma regroup_apply (J : I ≃ L × H) (F : (H × X) × L → O) (x : X) (i : I) :
     regroup J F x i = F (((J i).2, x), (J i).1) := rfl
 
