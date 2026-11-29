@@ -91,6 +91,7 @@ instance {E : Type*} [Field E] [NumberField E] : Nontrivial (𝔸f E) := by
 
 namespace Space
 
+/-- The adele matrix construction on the rational embedding coincides with `ratEmbed`. -/
 lemma adeleMatrix_ratEmbed (γ : U V.J) :
     (V.ratEmbed γ).adeleMatrix = V.x⁻¹ * ((γ : GL n E) : Matrix n n E).map toAdele * V.x := rfl
 
@@ -119,6 +120,7 @@ lemma _root_.New.stdSpace_embFin (γ : U (stdSpace E n).J) :
 instance fact_embFin_injective : Fact (Injective V.embFin) :=
   ⟨by simp [Injective, Gf.val_ext_iff, coe_embFin, GeneralLinearGroup.ext_iff]⟩
 
+/-- The rational embedding map `V.ratEmbed` is injective. -/
 lemma ratEmbed_injective : Injective V.ratEmbed :=
   .of_comp (f := Prod.snd) V.fact_embFin_injective.out
 
@@ -166,6 +168,7 @@ lemma isOfFinOrder_ψf (x : 𝔸f E) : IsOfFinOrder (ψf E x : ℂ) := by
   refine isOfFinOrder_iff_pow_eq_one.2 ⟨N, hN.bot_lt, ?_⟩
   rw [← Circle.coe_pow, ← map_nsmul_eq_pow, nsmul_eq_mul, ψf_eq_one_of_mem h_mem, Circle.coe_one]
 
+/-- The standard finite additive character `ψf E` is continuous. -/
 @[fun_prop]
 lemma continuous_ψf : Continuous (ψf E) := by
   -- a character that is trivial on the open subring `Ô E` is continuous at zero
