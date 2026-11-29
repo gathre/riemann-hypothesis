@@ -64,7 +64,7 @@ namespace New
 `p + 1` if `p` is inert. -/
 def leastFlatDegree (d p : ℕ) : ℕ := if p = d then 2 else p + 1
 
-/-- Strict positivity of the least flat degree parameter for all dimensions `d` and primes `p`. -/
+/-- `leastFlatDegree d p` is positive. -/
 lemma leastFlatDegree_pos (d p : ℕ) : 0 < leastFlatDegree d p := by
   grind [leastFlatDegree]
 
@@ -436,7 +436,7 @@ noncomputable abbrev reducePiPrime (d : ℕ) [PrimeSevenModEight d] :
     valRingCp p →+* valRingCp p ⧸ Ideal.span {piPrimeInt d} :=
   Ideal.Quotient.mk (Ideal.span {piPrimeInt d})
 
-/-- Divisibility equivalence for equality under the canonical quotient reduction `reducePiPrime`. -/
+/-- `a` and `b` have the same reduction iff `π_p ∣ a - b`. -/
 lemma reducePiPrime_eq_iff {a b : valRingCp p} :
     reducePiPrime d a = reducePiPrime d b ↔ piPrimeInt d ∣ a - b := by
   rw [Ideal.Quotient.eq, Ideal.mem_span_singleton]
@@ -453,7 +453,7 @@ instance : CharP (valRingCp p ⧸ Ideal.span {(piPrimeInt d : valRingCp p)}) p :
     Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
   exact piPrimeInt_dvd_natCast d
 
-/-- Power series congruence criterion under coefficient reduction modulo the uniformizer element. -/
+/-- `F` and `G` have the same reduction coefficientwise iff `C π_p ∣ F - G`. -/
 lemma map_reducePiPrime_eq_iff {F G : (valRingCp p)⟦X⟧} :
     F.map (reducePiPrime d) = G.map (reducePiPrime d) ↔ C (piPrimeInt d) ∣ F - G := by
   simp only [PowerSeries.ext_iff, coeff_map, reducePiPrime_eq_iff, C_dvd_iff_dvd_coeff, map_sub]
@@ -529,7 +529,7 @@ lemma CMLattice.norm_coeff_exponentSeries_eq_one {p : ℕ} [Fact p.Prime] {d : �
       rw [h_exponent, norm_neg, norm_mul _ ((p + 1 : ℕ) : ℂ_[p]), h_unit, mul_one]
     _ = 1 := by rw [← h_deriv, C.norm_coeff_taylorVia_translatedX_eq_one h_inert]
 
-/-- Unit preservation under congruence modulo the maximal ideal in the p-adic valuation ring. -/
+/-- If `a` is a unit and `π_p ∣ a - b`, then `b` is a unit. -/
 lemma isUnit_of_piPrimeInt_dvd_sub {a b : valRingCp p} (ha : IsUnit a)
     (h_dvd : piPrimeInt d ∣ a - b) : IsUnit b := by
   have h_local : IsLocalHom (reducePiPrime (p := p) d) :=
