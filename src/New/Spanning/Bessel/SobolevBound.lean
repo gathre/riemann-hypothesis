@@ -198,11 +198,13 @@ def New.Shape.fixerBall (𝔰 : Shape) (R : ℝ) :
     Set (U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × (𝔰.middleGram (1 : ℂ)).besselU0) :=
   {ω | ‖(ω.2 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ R}
 
+/-- Norm characterization of elements in the fixer ball of radius `R`. -/
 lemma New.Shape.mem_fixerBall {𝔰 : Shape} {R : ℝ}
     {ω : U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × (𝔰.middleGram (1 : ℂ)).besselU0} :
     ω ∈ 𝔰.fixerBall R ↔ ‖(ω.2 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ)‖ ≤ R :=
   Iff.rfl
 
+/-- Measurability of the closed fixer ball in the Bessel unipotent group. -/
 lemma New.Shape.measurableSet_fixerBall (𝔰 : Shape) (R : ℝ) : MeasurableSet (𝔰.fixerBall R) :=
   measurableSet_le
     ((Units.continuous_val.comp
@@ -554,16 +556,19 @@ noncomputable def New.RealPlace.convolutionWeight {𝔰 : Shape} (R : ℝ) (φ :
   | [] => φ
   | ((a, b), c, d) :: i => fun y ↦ convolutionWeight R φ i y * (y⁻¹.val a d * y.val c b / R ^ 2)
 
+/-- Base case evaluation of convolution weight operators on empty derivation lists. -/
 lemma New.RealPlace.convolutionWeight_nil {𝔰 : Shape} (R : ℝ) (φ : 𝔰.G₁ → ℂ) :
     convolutionWeight R φ [] = φ :=
   rfl
 
+/-- Recursive formula for convolution weight operators under list concatenation of derivatives. -/
 lemma New.RealPlace.convolutionWeight_cons {𝔰 : Shape} (R : ℝ) (φ : 𝔰.G₁ → ℂ)
     (a b c d : 𝔰.BesselIndex) (i : List 𝔰.ConvolutionDerivIndex) (y : 𝔰.G₁) :
     convolutionWeight R φ (((a, b), c, d) :: i) y =
       convolutionWeight R φ i y * (y⁻¹.val a d * y.val c b / R ^ 2) :=
   rfl
 
+/-- Borel measurability preservation under weighted convolution derivation operators. -/
 lemma New.RealPlace.measurable_convolutionWeight {𝔰 : Shape} (R : ℝ) {φ : 𝔰.G₁ → ℂ}
     (hφ : Measurable φ) (i : List 𝔰.ConvolutionDerivIndex) :
       Measurable (convolutionWeight R φ i) := by
