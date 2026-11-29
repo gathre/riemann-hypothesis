@@ -95,12 +95,17 @@ def linkedX₀ (γ : S.G E) : Submodule E (𝔰.κ → E) :=
 def framePerpToX₀ (γ : S.G E) : framePerp γ →ₗ[E] (𝔰.κ → E) :=
   (LinearMap.funLeft E E 𝔰.indexX₀).domRestrict (framePerp γ)
 
+/-- Coordinate evaluation of the perpendicular frame projection. Applying the projection map
+`framePerpToX₀` to a perpendicular vector `y` restricts its underlying coordinate vector along
+the base coordinate index map `𝔰.indexX₀`. -/
 lemma framePerpToX₀_apply (y : framePerp γ) : framePerpToX₀ γ y = y.val ∘ 𝔰.indexX₀ := rfl
 
 lemma mem_commonIsotropic_iff :
     y ∈ commonIsotropic γ ↔ y ∈ isotropicSpan 1 ∧ y ∈ isotropicSpan γ.val.val :=
   Submodule.mem_inf
 
+/-- Bound on the common isotropic subspace by the identity isotropic span. For any `γ`,
+the common isotropic subspace is bounded by `isotropicSpan 1`. -/
 lemma commonIsotropic_le_isotropicSpan_one (γ : S.G E) : commonIsotropic γ ≤ isotropicSpan 1 :=
   inf_le_left
 
@@ -723,6 +728,8 @@ lemma isStable_remainingTerms : S.IsStable S.remainingTerms := by
     finrank_commonIsotropic_besselU_mul (inv_mem hu) hu']
 
 omit [CMType E] in
+/-- Triviality of the zero-th flag subspace. In the filtration of flag subspaces associated with
+a matrix `M` indexed by Bessel directions, the stage at index 0 is trivial (`⊥`). -/
 lemma flagSpan_zero (M : Matrix 𝔰.BesselIndex 𝔰.BesselIndex E) : flagSpan M 0 = ⊥ := by
   refine (Submodule.eq_bot_iff _).2 fun y hy ↦ ?_
   obtain ⟨x, hx, rfl⟩ := mem_flagSpan.1 hy
