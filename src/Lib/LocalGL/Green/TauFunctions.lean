@@ -129,11 +129,13 @@ variable (K) in
 def chosenRoot : K := Classical.epsilon fun x : K ↦ P.aeval x = 0
 
 omit [Finite k] in
+/-- Root property of the canonical chosen root: `chosenRoot K P` is a root of polynomial `P` whenever a root exists. -/
 theorem aeval_chosenRoot {P : k[X]} {x : K} (hx : P.aeval x = 0) :
     P.aeval (chosenRoot K P) = 0 :=
   Classical.epsilon_spec (p := fun x : K ↦ P.aeval x = 0) ⟨x, hx⟩
 
 omit [Finite k] in
+/-- Evaluation of the canonical chosen root for linear monic polynomials `X - C a`. -/
 theorem chosenRoot_X_sub_C (a : k) : chosenRoot K (X - C a) = algebraMap k K a := by
   have h_root : (X - C a).aeval (chosenRoot K (X - C a)) = 0 :=
     aeval_chosenRoot (x := algebraMap k K a) (by simp)
@@ -330,6 +332,7 @@ lemma thetaChar_charName (χ : MulChar k ℂ) (y : k) :
 
 variable {T}
 
+/-- Order preservation for character names under the Teichmüller lifting isomorphism. -/
 lemma charName_pow_eq_one {χ : MulChar k ℂ} {M : ℕ} (hχ : χ ^ M = 1) :
     (charName T χ).val ^ M = (1 : k) := by
   simp [← val_pow_eq_pow_val, ← map_pow, hχ]
@@ -378,6 +381,7 @@ lemma isCuspidal_greenTau : (greenTau T P).IsCuspidal := by
   · simpa [blockAverage] using isCuspidal_greenCuspidal _ a b ha hb
   · simp
 
+/-- Degree vanishing criterion for Green's tau functions on similarity classes with mismatched dimension. -/
 lemma greenTau_eq_zero_of_dim_ne (c : SimClass k) (hc : c.dim ≠ P.natDegree) :
     greenTau T P c = 0 := by
   simp [hc, greenTau]
