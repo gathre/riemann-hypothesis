@@ -93,7 +93,7 @@ coordinates with `q`. -/
 def latticeGL (q : n ≃ Fin k) (v : FinPlace E) : GL (Fin k) (valuationRingAt v) →* GL n E :=
   (GeneralLinearGroup.map (valuationRingAt v).subtype).comp (reindexGL q.symm).toMonoidHom
 
-/-- Component evaluation for the reindexed lattice general linear group action. -/
+/-- The `(i, j)` entry of `latticeGL q v g` is the `(q i, q j)` entry of `g`. -/
 lemma latticeGL_apply (q : n ≃ Fin k) (v : FinPlace E) (g : GL (Fin k) (valuationRingAt v))
     (i j : n) : latticeGL q v g i j = g (q i) (q j) := rfl
 
