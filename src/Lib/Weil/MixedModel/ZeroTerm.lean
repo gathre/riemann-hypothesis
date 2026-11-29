@@ -162,6 +162,7 @@ lemma zeroTerm_rho_kAdelic : D.zeroTerm (V.ϱ (D.kAdelic *ᵥ x) f) = D.zeroTerm
   rw [zeroTerm_apply, zeroTerm_apply, ← quotMean_translate (D.isContPeriodic_along_k f y) x]
   simp [D.beta_eq_coords, add_assoc, mulVec_add]
 
+/-- Equivariance of the degenerate zero term under the embedded isotropic adelic action `D.iAdelic`. -/
 lemma zeroTerm_rho_iAdelic : D.zeroTerm (V.ϱ (D.iAdelic *ᵥ x) f) = V₀.ϱ x (D.zeroTerm f) := by
   ext
   simp [zeroTerm_apply, D.beta_eq_coords, add_right_comm, mulVec_add]
@@ -170,6 +171,7 @@ lemma zeroTerm_rho_iAdelic : D.zeroTerm (V.ϱ (D.iAdelic *ᵥ x) f) = V₀.ϱ x 
 zero term `New.Space.Splitting.zeroTerm`. -/
 noncomputable def slice (x : p → 𝔸 E) : 𝒮 V →L[ℂ] 𝒮 V₀ := D.zeroTerm ∘L V.ϱ (D.lAdelic *ᵥ x)
 
+/-- Origin evaluation of the mixed model slice operator: `D.slice 0` coincides with the degenerate zero term. -/
 lemma slice_zero : D.slice 0 = D.zeroTerm := by
   ext
   simp [slice]
@@ -211,6 +213,7 @@ lemma ratMap_mul_ratMap (i : Matrix n n₀ E) (k : Matrix n₀ n₁ E) :
 variable [Fintype p] [DecidableEq p] {V V₀} (D : V.Splitting V₀ p) (D' : V₀.Splitting V₁ q)
 
 omit [DecidableEq p] [Fintype q] [DecidableEq q] in
+/-- Preservation of rational vector spaces under matrix multiplication by rational coefficients. -/
 lemma map_mulVec_mem_ratVectors (c : Matrix q p E) :
     ∀ b ∈ New.ratVectors E p, c.map toAdele *ᵥ b ∈ New.ratVectors E q := by
   rintro _ ⟨a, rfl⟩
@@ -717,6 +720,7 @@ lemma tsum_enorm_slice_le :
   have h_fin : (φ ⁻¹' B).Finite := isCovolOneLattice_ratVectors.finite_preimage hB
   exact ⟨(φ ⁻¹' B).ncard * M, fun f ↦ by simpa [← h_fin.cast_ncard_eq] using! hM φ f⟩
 
+/-- Absolute summability of slice operator norms over rational lattice translates in the mixed model. -/
 lemma summable_norm_slice : Summable fun ξ : p → E ↦ ‖D.slice (toAdele ∘ ξ) f‖ := by
   obtain ⟨M, hM⟩ := D.tsum_enorm_slice_le
   exact (ENNReal.summable_toReal ((hM f).trans_lt (by finiteness)).ne :)
