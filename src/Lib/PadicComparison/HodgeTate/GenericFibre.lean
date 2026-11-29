@@ -156,12 +156,14 @@ lemma ker_thetaGeneric_eq_span_xi :
     (WittVector.map (algebraMap OFlat c.TiltRing) xi))}
   simp [thetaGeneric, ker_map, map_span]
 
+/-- Surjectivity of the thickening projection and computation of its generic kernel. -/
 lemma thickeningProj_surjective_and_ker_thetaGeneric :
     Surjective c.thickeningProj ∧
       ker c.thetaGeneric =
         span {algebraMap Ainf (Localization.Away (p : WittVector p c.TiltRing)) xi} :=
   ⟨c.thickeningProj_surjective, c.ker_thetaGeneric_eq_span_xi⟩
 
+/-- The square of the kernel of the thickening projection is the trivial ideal. -/
 lemma ker_thickeningProj_sq : ker c.thickeningProj ^ 2 = ⊥ := by
   simp [thickeningProj, ker_quotient_lift, ← Ideal.map_pow]
 
@@ -196,6 +198,7 @@ lemma existsUnique_lift_thickening :
 def uniqueLift : PadicAlgCl p →ₐ[ℤ_[p]] c.Thickening :=
   c.existsUnique_lift_thickening.exists.choose
 
+/-- Uniqueness of lifts along the thickening projection `thickeningProj`. -/
 lemma thickeningProj_uniqueLift (z : PadicAlgCl p) :
     c.thickeningProj (c.uniqueLift z) = c.genericStructureMap z :=
   c.existsUnique_lift_thickening.exists.choose_spec z
