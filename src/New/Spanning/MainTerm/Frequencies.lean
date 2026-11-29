@@ -46,7 +46,7 @@ lemma mem_denominator {ν : E} {a : 𝓞 E} :
     a ∈ denominator ν ↔ IsIntegral ℤ (algebraMap (𝓞 E) E a * ν) :=
   Iff.rfl
 
-/-- The denominator ideal `denominator ν` is strictly nontrivial for every element `ν`. -/
+/-- The ideal `denominator ν` is nonzero. -/
 lemma denominator_ne_bot (ν : E) : denominator ν ≠ ⊥ := by
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := 𝓞 E) ν
   refine (Submodule.ne_bot_iff _).2 ⟨b, ?_, nonZeroDivisors.ne_zero hb⟩
