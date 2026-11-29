@@ -41,10 +41,12 @@ def denominator (ν : E) : Ideal (𝓞 E) where
   smul_mem' c a ha := by simpa [mul_assoc] using IsIntegral.mul c.isIntegral_coe ha
 
 omit [NumberField E] in
+/-- An element `a` belongs to `denominator ν` iff its product with `ν` is integral. -/
 lemma mem_denominator {ν : E} {a : 𝓞 E} :
     a ∈ denominator ν ↔ IsIntegral ℤ (algebraMap (𝓞 E) E a * ν) :=
   Iff.rfl
 
+/-- The denominator ideal `denominator ν` is strictly nontrivial for every element `ν`. -/
 lemma denominator_ne_bot (ν : E) : denominator ν ≠ ⊥ := by
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := 𝓞 E) ν
   refine (Submodule.ne_bot_iff _).2 ⟨b, ?_, nonZeroDivisors.ne_zero hb⟩
@@ -126,6 +128,7 @@ def squareCorner (m : ℤ × ℤ) : ℂ := ⟨m.1 / 2, m.2 / 2⟩
 square with index `(a, b)` is `[a / 2, (a + 1) / 2) × [b / 2, (b + 1) / 2)`. -/
 def squareIndex (z : ℂ) : ℤ × ℤ := (⌊2 * z.re⌋, ⌊2 * z.im⌋)
 
+/-- A complex number whose real and imaginary parts are bounded by 1/2 has norm strictly below 1. -/
 lemma norm_lt_one_of_abs_lt {z : ℂ} (h_re : |z.re| < 1 / 2) (h_im : |z.im| < 1 / 2) : ‖z‖ < 1 := by
   linarith [Complex.norm_le_abs_re_add_abs_im z]
 
