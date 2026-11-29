@@ -54,11 +54,14 @@ given by `New.Grading.exists_besselGroup_proj`, a retraction of `New.Grading.inc
 `U`. -/
 def leviPart : Y.besselGroup →* G E (1 : X → ℤˣ) := Y.exists_besselGroup_proj.choose
 
+/-- Continuity of the Levi subgroup projection map `Y.leviPart` on the Bessel group. -/
 @[fun_prop]
 lemma continuous_leviPart : Continuous Y.leviPart := by
   obtain ⟨h_cont, -⟩ := Y.exists_besselGroup_proj.choose_spec
   exact h_cont
 
+/-- Unipotent coset containment: the quotient of an element by its embedded Levi component
+lies in the unipotent radical `Y.unipotent`. -/
 lemma mul_inv_inclX_leviPart_mem (r : Y.besselGroup) :
     r * (Y.inclX (Y.leviPart r))⁻¹ ∈ Y.unipotent := by
   obtain ⟨-, h_mem, -⟩ := Y.exists_besselGroup_proj.choose_spec
@@ -229,6 +232,7 @@ def unipotentChar (u : G E ε) : ℂ :=
   stdAddChar E (↑(WeilData.j / 2 : E) * (Y.shift * V.ratCoordMatrix u).trace)
 
 omit [Fintype X] in
+/-- Continuity of the additive unipotent character on the unipotent radical. -/
 @[fun_prop]
 lemma continuous_unipotentChar : Continuous Y.unipotentChar := by
   have h_mat : Continuous V.ratCoordMatrix := V.isEmbedding_ratCoordMatrix.continuous
@@ -328,14 +332,17 @@ lemma sourceFn_mul_inclX (r : Y.besselGroup) (a : Gf E X) :
     Prod.snd_mul]
   rfl
 
+/-- Additivity of the period source function with respect to algebraic modular form arguments. -/
 lemma sourceFn_add (ψ : AlgForm (E := E) X κ e) (r : Y.besselGroup) :
     Y.sourceFn t (φ + ψ) r = Y.sourceFn t φ r + Y.sourceFn t ψ r := by
   rw [sourceFn, map_add, Pi.add_apply, mul_add, sourceFn, sourceFn]
 
+/-- Scalar homogeneity of the period source function under scalar multiplication of modular forms. -/
 lemma sourceFn_smul (c : ℂ) (r : Y.besselGroup) :
     Y.sourceFn t (c • φ) r = c * Y.sourceFn t φ r := by
   rw [sourceFn, map_smul, Pi.smul_apply, smul_eq_mul, mul_left_comm, sourceFn]
 
+/-- Left scalar linearity of the period source function with respect to coefficient vectors `t`. -/
 lemma sourceFn_smul_left (c : ℂ) (r : Y.besselGroup) :
     Y.sourceFn (c • t) φ r = c * Y.sourceFn t φ r := by
   rw [sourceFn, sourceFn, algFormCoeff_apply, algFormCoeff_apply, LinearMap.smul_apply, smul_eq_mul,
