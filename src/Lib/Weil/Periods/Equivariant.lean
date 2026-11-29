@@ -337,7 +337,8 @@ lemma sourceFn_add (ψ : AlgForm (E := E) X κ e) (r : Y.besselGroup) :
     Y.sourceFn t (φ + ψ) r = Y.sourceFn t φ r + Y.sourceFn t ψ r := by
   rw [sourceFn, map_add, Pi.add_apply, mul_add, sourceFn, sourceFn]
 
-/-- Scalar homogeneity of the period source function under scalar multiplication of modular forms. -/
+/-- Scalar homogeneity of the period source function under scalar multiplication of
+modular forms. -/
 lemma sourceFn_smul (c : ℂ) (r : Y.besselGroup) :
     Y.sourceFn t (c • φ) r = c * Y.sourceFn t φ r := by
   rw [sourceFn, map_smul, Pi.smul_apply, smul_eq_mul, mul_left_comm, sourceFn]
