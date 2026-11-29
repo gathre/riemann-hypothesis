@@ -1,5 +1,20 @@
 module
 
+/-!
+# Elementary Divisor Theorem and Matrix Congruences
+
+This module develops the theory of elementary divisors, Smith normal form variants,
+and matrix congruences over valuation rings and Dedekind domains, establishing
+uniform bounds on congruence precision and multinomial exponents.
+
+## Main Results
+
+* `mem_valuedIn`: characterization of functions taking values in a specified submodule.
+* `regroup_apply`, `regroup_surjective`: functorial properties of index regrouping maps.
+* `edgewise_mul`: multiplicativity of block-diagonal edgewise matrix constructions.
+* `four_le_mul`: lower bounds on degree-rank products in large degree regimes.
+-/
+
 import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -123,6 +138,8 @@ variable (X) in
 def valuedIn (C : Submodule O (I → O)) : Submodule O (X × I → O) :=
   ⨅ x : X, C.comap (LinearMap.funLeft O O (Prod.mk x))
 
+/-- Characterization of functions in the valued submodule. A function `φ : X × I → O` lies
+in `valuedIn X C` if and only if for every element `x : X`, the slice `i ↦ φ (x, i)` belongs to `C`. -/
 lemma mem_valuedIn {C : Submodule O (I → O)} {φ : X × I → O} :
     φ ∈ valuedIn X C ↔ ∀ x : X, (fun i : I ↦ φ (x, i)) ∈ C := mem_iInf _
 
@@ -277,9 +294,13 @@ variable {O X H Ed I L : Type*} [CommRing O] [DecidableEq Ed]
 def regroup (J : I ≃ L × H) : ((H × X) × L → O) →ₗ[O] X → I → O :=
   LinearMap.pi fun x : X ↦ LinearMap.funLeft O O fun i : I ↦ (((J i).2, x), (J i).1)
 
+/-- Pointwise evaluation law for the index regrouping isomorphism. Evaluating `regroup J F`
+at `(x, i)` rearranges coordinate arguments into `(((J i).2, x), (J i).1)`. -/
 lemma regroup_apply (J : I ≃ L × H) (F : (H × X) × L → O) (x : X) (i : I) :
     regroup J F x i = F (((J i).2, x), (J i).1) := rfl
 
+/-- Surjectivity of the coordinate regrouping linear map. The regrouping map induced by an
+equivalence of index sets `J : I ≃ L × H` is surjective on the space of coordinate functions. -/
 lemma regroup_surjective (J : I ≃ L × H) :
     Surjective (regroup J : ((H × X) × L → O) → X → I → O) :=
   fun G ↦ ⟨fun ((h, x), l) ↦ G x (J.symm (l, h)), by simp [funext_iff, regroup_apply]⟩
@@ -291,6 +312,8 @@ def edgewise (u : Ed → Matrix H H O) (A : Matrix L L O) :
 
 variable [Fintype H] [Fintype Ed] [Fintype L]
 
+/-- Multiplicativity of edgewise block-matrix products. The product of edgewise block matrices
+equals the edgewise construction applied to pointwise block products and matrix multiplication. -/
 lemma edgewise_mul (u u' : Ed → Matrix H H O) (A A' : Matrix L L O) :
     edgewise u A * edgewise u' A' = edgewise (fun e : Ed ↦ u e * u' e) (A * A') := by
   simp only [edgewise, ← mul_kronecker_mul, ← blockDiagonal_mul]
@@ -467,6 +490,8 @@ omit [NeZero N] in
 lemma two_le_rank (h_large : T.IsLargeDegree k n r θ) : 2 ≤ k := by
   linarith [h_large.block_pos, h_large.two_mul_block_le]
 
+/-- Lower bound on the product of alphabet size and degree rank. In the large degree regime
+`h_large`, the product `N * k` is bounded from below by 4. -/
 lemma four_le_mul (h_large : T.IsLargeDegree k n r θ) : 4 ≤ N * k :=
   Nat.mul_le_mul T.two_le_card_letters h_large.two_le_rank
 
