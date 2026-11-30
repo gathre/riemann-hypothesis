@@ -146,6 +146,7 @@ def dualFrameOfGram (T : 𝔰.FrameMatrix) : Matrix 𝔰.BesselIndex (Fin (𝔰.
         𝔰.definiteCols *ᵥ √(1 + (T 𝔰.top 𝔰.top).re) • Pi.single 𝔰.k₀ 1)
 
 @[fun_prop]
+/-- The dual frame construction `dualFrameOfGram` depends continuously on the Gram matrix. -/
 theorem continuous_dualFrameOfGram : Continuous (dualFrameOfGram (𝔰 := 𝔰)) := by
   unfold dualFrameOfGram
   fun_prop
@@ -208,9 +209,12 @@ theorem sphereMass_of_pos {k : ℕ} {r : ℝ} (hr : 0 < r) :
     sphereMass k r = ENNReal.ofReal (sphereDensity k r / 2) := Set.indicator_of_mem hr _
 
 @[fun_prop]
+/-- The sphere mass function `sphereMass k` is Borel measurable. -/
 theorem measurable_sphereMass (k : ℕ) : Measurable (sphereMass k) :=
   Measurable.indicator (by fun_prop) measurableSet_Ioi
 
+/-- The sphere mass function `sphereMass k` is continuous at every
+strictly positive radius `r > 0`. -/
 theorem continuousAt_sphereMass {k : ℕ} {r : ℝ} (hr : 0 < r) : ContinuousAt (sphereMass k) r := by
   have h_cont : Continuous fun x : ℝ ↦ ENNReal.ofReal (sphereDensity k x / 2) :=
     continuous_ofReal.comp (by fun_prop)
