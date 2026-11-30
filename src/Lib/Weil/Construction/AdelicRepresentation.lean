@@ -1029,14 +1029,19 @@ lemma rho_apply : V.ϱ y f x = (adelicHeisenberg E s).β x y * f (x + y) := by
     V.heisenbergRep.mul x y f
   simp only [apply_eq_rawTheta, h_mul, map_smul, smul_eq_mul]
 
+/-- `V.θ f` is the value of `f` at `0`. -/
 lemma theta_apply : V.θ f = f 0 := rfl
 
+/-- Evaluation at `x` is additive. -/
 lemma add_apply : (f + f') x = f x + f' x := map_add (V.rawTheta ∘L V.ϱ x) f f'
 
+/-- Evaluation at `x` is homogeneous for scalars. -/
 lemma smul_apply : (c • f) x = c * f x := map_smul (V.rawTheta ∘L V.ϱ x) c f
 
+/-- Evaluation of `0` at `x` is `0`. -/
 lemma zero_apply : (0 : 𝒮 V) x = 0 := map_zero (V.rawTheta ∘L V.ϱ x)
 
+/-- Schwartz vectors with the same evaluation at all points are equal. -/
 @[ext]
 lemma data_ext {f f' : 𝒮 V} : (∀ x : n → 𝔸 E, f x = f' x) → f = f' := DFunLike.ext f f'
 
