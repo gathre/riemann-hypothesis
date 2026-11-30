@@ -148,6 +148,7 @@ lemma mem_transporter_iff_and_card (x y : G) :
   (exists_transporter e.range i.out e.coe_range.subset K x y).choose_spec
 
 variable {e} in
+/-- Membership `γ ∈ transporter K e x y` is equivalent to the condition `x⁻¹ * e γ * y ∈ K`. -/
 lemma mem_transporter {x y : G} {γ : Γ} : γ ∈ transporter K e x y ↔ x⁻¹ * e γ * y ∈ K := by
   rw [(mem_transporter_iff_and_card x y).left γ, and_iff_right ⟨γ, rfl⟩]
 
