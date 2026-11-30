@@ -92,6 +92,8 @@ lemma IsDerivedComplete.exists_apply_eq_of_approx (hX : IsDerivedComplete π X)
   mem_range_of_approx (s := ⟨hE.surjective⟩) (i := ⟨hX.injective⟩) f (fun e ↦ map_smul f π e) g
     h_approx x
 
+/-- Product preserving property of derived completeness: if `X` is derived `π`-complete,
+then the function space `ι → X` is derived `π`-complete. -/
 lemma IsDerivedComplete.pi {ι : Type*} (h : IsDerivedComplete π X) :
     IsDerivedComplete π (ι → X) :=
   -- `shiftDiff` acts on sequences in `ι → X` coordinate by coordinate
@@ -119,6 +121,7 @@ lemma IsDerivedComplete.of_retract (hE : IsDerivedComplete π E) (m : ℕ) (a : 
         funext_iff]
     exact ⟨sol y u, by rw [h_comm, hu, sol_shiftDiff]⟩
 
+/-- Derived `π`-completeness transfers across linear equivalences `E ≃ₗ[W] X`. -/
 lemma IsDerivedComplete.congr (e : E ≃ₗ[W] X) (hE : IsDerivedComplete π E) :
     IsDerivedComplete π X :=
   hE.of_retract 0 e e.symm (by simp)
@@ -341,6 +344,8 @@ lemma IsCompleteTorsionFree.isDerivedComplete [ThePrime p] (hB : IsCompleteTorsi
     IsDerivedComplete (p : S) B :=
   .of_isAdicComplete (isAdicComplete_over_base hB.complete)
 
+/-- In a complete torsion-free module `B`, scalar multiplication by the prime `p : S`
+is regular. -/
 lemma IsCompleteTorsionFree.isSMulRegular_natCast [ThePrime p] (hB : IsCompleteTorsionFree B) :
     IsSMulRegular B (p : S) :=
   fun _ _ hxy ↦ hB.regular (mod_cast hxy)
