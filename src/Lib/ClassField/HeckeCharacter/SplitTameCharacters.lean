@@ -68,6 +68,8 @@ lemma WeilData.charUnramifiedAt_upsilon [SplittingChar E] (v : FinPlace E) :
     CharUnramifiedAt υ.finPart v := by
   simp_all [CharUnramifiedAt, HeckeChar.finPart, upsilon_eq_atUniformizer_zpow v]
 
+/-- If an automorphic character μ has weight (e, ψ) and e = e',
+then it has weight (e', ψ). -/
 lemma AutChar.HasWeight.of_weight_eq (h : μ.HasWeight e ψ) {e' : InfinitePlace E → ℤ}
     (he : e = e') : μ.HasWeight e' ψ := by
   rwa [← he]
