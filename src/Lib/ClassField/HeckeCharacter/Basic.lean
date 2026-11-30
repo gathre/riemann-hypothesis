@@ -64,6 +64,7 @@ variable (E : Type*) [Field E] [CMType E]
   (G : Type*) [Monoid G] [TopologicalSpace G]
 
 @[simp]
+/-- Pointwise evaluation of the inverse character `χ⁻¹`: `χ⁻¹ x = (χ x)⁻¹`. -/
 lemma circleChar_inv_apply (χ : G →ₜ* Circle) (x : G) : χ⁻¹ x = (χ x)⁻¹ := rfl
 
 /-- The group of continuous circle-valued characters of a topological monoid `G` that are trivial at
@@ -105,6 +106,7 @@ def divStar : Rˣ →ₜ* unitary R where
       grind
   continuous_toFun := by exact Continuous.subtype_mk (by fun_prop) _
 
+/-- The underlying ring element of `divStar x` is `x * star ↑x⁻¹`. -/
 lemma coe_divStar (x : Rˣ) : (divStar x).val = x * star ↑x⁻¹ := rfl
 
 /-- If `μ` is trivial on the rational points of `U(1)`, then `x ↦ μ(x / x̄)` is trivial on the
