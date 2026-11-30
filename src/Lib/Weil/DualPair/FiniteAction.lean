@@ -76,11 +76,13 @@ lemma Exchange.detOn_preimage_star (g : Gf E n) :
   ext <;> simp [detOn, cutGL, star_idem, ← det_conjTranspose, star_eq_conjTranspose,
       inv_eq_left_inv (mem_unitaryGroupOf_iff.1 g.prop)]
 
+/-- Inverse action of the second factor of `G.onHom p` on vectors via Kronecker products. -/
 @[simp↓]
 lemma onHom_snd_inv_mulVec {p : G E s × G E s'} (x : n' × n → 𝔸f E) :
     (G.onHom p).2⁻¹.val.val *ᵥ x = matrixToVec (p.2.2⁻¹.val.val * vecToMatrix x * p.1.2.val.val) :=
   kronecker_mulVec_eq_matrixToVec ..
 
+/-- At each finite place `w`, the second factor of `onHom p` acts by Kronecker product. -/
 @[simp]
 lemma G.onHom_atPlace {p : G E s × G E s'} {w : FinPlace E} :
     ((onHom p).2.atPlace w).val = (p.2.2.atPlace w).val ⊗ₖ (p.1.2⁻¹.atPlace w).valᵀ := rfl
