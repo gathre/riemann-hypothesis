@@ -439,10 +439,14 @@ lemma positionIsometry_apply_inr_inr [DecidableEq X] (i : Fin L) (j : Fin L') :
       ((isometryScale μ μ' j * polyVec μ μ' (nodal (univ.erase j) μ') i : ℝ) : ℂ) := by
   simp [positionIsometry]
 
+/-- Multiplying the first argument of `alternatingSignForm` by a real scalar `c` scales the
+value by `c`. -/
 lemma alternatingSignForm_const_mul_left (c : ℝ) (x y : Fin L → ℝ) :
     alternatingSignForm (fun i : Fin L ↦ c * x i) y = c * alternatingSignForm x y := by
   simp [alternatingSignForm, mul_sum, mul_left_comm, mul_assoc]
 
+/-- Multiplying the second argument of `alternatingSignForm` by a real scalar `c` scales the
+value by `c`. -/
 lemma alternatingSignForm_const_mul_right (c : ℝ) (x y : Fin L → ℝ) :
     alternatingSignForm x (fun i : Fin L ↦ c * y i) = c * alternatingSignForm x y := by
   simp [alternatingSignForm, mul_sum, mul_left_comm]
