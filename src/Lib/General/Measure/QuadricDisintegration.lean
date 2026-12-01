@@ -290,16 +290,22 @@ lemma measurePreserving_mulVec (T : Matrix ι ι A) (h_det_norm : star T.det * T
 
 variable {T b μ}
 
+/-- For a place `A` with data `P` and a unit `u` of `A`, the modulus of `u⁻¹` is
+`(P.modulus u)⁻¹`. -/
 @[simp]
 lemma modulus_inv (u : Aˣ) : P.modulus ↑u⁻¹ = (P.modulus u)⁻¹ :=
   ENNReal.eq_inv_of_mul_eq_one_left (by rw [← map_mul, Units.inv_mul, map_one])
 
+/-- For a place `A` with data `P` and a unit `u` of `A`, the modulus `P.modulus u` is
+neither `0` nor `∞`. -/
 @[simp]
 lemma modulus_ne_zero_and_ne_top (u : Aˣ) : P.modulus u ≠ 0 ∧ P.modulus u ≠ ∞ :=
   isUnit_iff.1 (u.isUnit.map P.modulus)
 
+/-- For a place `A` with data `P` and a unit `u` of `A`, `P.modulus u` is nonzero. -/
 lemma modulus_ne_zero (u : Aˣ) : P.modulus u ≠ 0 := (modulus_ne_zero_and_ne_top u).left
 
+/-- For a place `A` with data `P` and a unit `u` of `A`, `P.modulus u` is not `∞`. -/
 lemma modulus_ne_top (u : Aˣ) : P.modulus u ≠ ∞ := (modulus_ne_zero_and_ne_top u).right
 
 /-- Multiplication by a unit u maps the volume of A to (`modulus` u)⁻¹ times itself. -/
@@ -378,6 +384,9 @@ variable {A : Type} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace
   {ι : Type} [Fintype ι] (u : Aˣ) {T : Matrix ι ι A} {b : skewAdjoint A}
   {μ : Measure (ι → A)} {κ : Type} [Fintype κ]
 
+/-- For a place `A`, a finite type `ι`, and a matrix `T` over `A` indexed by `ι`, the
+chart `flatChart T b ((t, w), a)` is measurable jointly in the skew element `b` and
+the point `((t, w), a)`. -/
 @[fun_prop]
 lemma measurable_flatChart :
     Measurable fun p : skewAdjoint A × (A × (ι → A)) × skewAdjoint A ↦ flatChart T p.1 p.2 := by
