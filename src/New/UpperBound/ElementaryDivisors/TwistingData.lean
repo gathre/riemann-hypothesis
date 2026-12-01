@@ -71,6 +71,8 @@ def twoBlock (k r : ℕ) (b : Fin k) : ℕ := if (b : ℕ) < r then 0 else 1
 the square root of `p`. It is the unit in which later files state their thresholds for defects. -/
 def defectThreshold (k c : ℕ) : ℕ := 3 * k * c
 
+/-- For a positive rank `k` and a precision `c`, the defect threshold `defectThreshold k c`
+is at least `3 * c`. -/
 lemma three_mul_le_defectThreshold {k : ℕ} (hk : 0 < k) (c : ℕ) : 3 * c ≤ defectThreshold k c :=
   Nat.mul_le_mul_right c (Nat.le_mul_of_pos_right 3 hk)
 
@@ -201,6 +203,8 @@ abbrev deepForms (k n r d : ℕ) : Submodule R (Exponents N k n → R) :=
 omit [NeZero N] in
 lemma one_lt_P : (1 : ℝ) < T.P := mod_cast Nat.one_lt_ofNat.trans_le T.five_le_P
 
+/-- For a Frobenius cycle `T` on `N ≠ 0` letters, the residue field cardinality `T.q`
+satisfies `1 < T.q` as a real number. -/
 lemma one_lt_q : (1 : ℝ) < T.q := by simpa using one_lt_pow₀ T.one_lt_P (NeZero.ne N)
 
 omit [NeZero N] in
@@ -219,12 +223,15 @@ lemma frobenius_pow_congr (x : W) : (T.p : R) ∣ T.embedding (s + n) x - T.embe
 variable {n r i a a' g x}
 
 omit [NeZero N] in
+/-- For a Frobenius cycle `T` over a ring `R` of characteristic zero, the chosen square
+root `T.sqrtPrime` of the prime `T.p` is nonzero. -/
 lemma sqrtPrime_ne_zero [CharZero R] : T.sqrtPrime ≠ 0 := by
   intro hw
   have hp : (T.p : R) = 0 := by simp [← T.sqrtPrime_sq, hw]
   exact T.prime.ne_zero (Nat.cast_eq_zero.1 hp)
 
 omit [NeZero N] in
+/-- For a Frobenius cycle `T` on a local ring `W`, the residue field of `W` is finite. -/
 lemma finite_residueField (T : FrobeniusCycle N W R) : Finite (IsLocalRing.ResidueField W) :=
   Nat.finite_of_card_ne_zero (by simp [T.card_residueField, T.prime.ne_zero])
 
