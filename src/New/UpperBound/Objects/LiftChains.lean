@@ -185,6 +185,8 @@ def classPoints {m : ℕ} (c : ∀ j : Fin m, StdClasses (K j)) (g : ∀ j : ℕ
   if h : j < m then (c ⟨j, h⟩).out else g j
 
 omit [∀ j, IsLevel (K j)] in
+/-- Let `c` assign to each `j < m` a class in `StdClasses (K j)`. For `j ≥ m`,
+the point `classPoints c g j` is `g j`. -/
 lemma classPoints_of_le {m j : ℕ} (c : ∀ j : Fin m, StdClasses (K j)) (g : ∀ j : ℕ, Gf E (n j))
     (h_le : m ≤ j) : classPoints c g j = g j := dite_eq_right h_le.not_gt
 
@@ -380,6 +382,7 @@ lemma nonempty_infinitePlace_equiv_chosenPlace (i : Fin 2) : Nonempty (D.Φ ≃ 
 /-- A chosen bijection from the infinite places of E to the chosen places above p_i. -/
 def chosenEquiv : D.Φ ≃ D.ChosenPlace i := (nonempty_infinitePlace_equiv_chosenPlace i).some
 
+/-- The number of chosen places above `p_i` is `D.f`, the number of infinite places of `E`. -/
 lemma card_chosenPlace : Fintype.card (D.ChosenPlace i) = D.f :=
   (card_congr (D.chosenEquiv i)).symm
 
