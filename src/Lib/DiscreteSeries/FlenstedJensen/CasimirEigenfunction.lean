@@ -89,6 +89,8 @@ open Matrix MeasureTheory Finset ComplexConjugate ComplexOrder DiscreteSeries No
 
 variable {n : Type} [Fintype n] [DecidableEq n] {ε : n → ℤˣ} {l : HCParam ε}
 
+/-- For a finite type `n`, matrix inversion on `Matrix n n ℂ` is analytic at any matrix
+`s` with `s.det ≠ 0`. -/
 @[fun_prop]
 theorem DiscreteSeries.analyticAt_matrix_inv {s : Matrix n n ℂ} (hs : s.det ≠ 0) :
     AnalyticAt ℂ (·⁻¹) s := by
@@ -244,6 +246,8 @@ theorem flenstedJensen_eq_splittingIntegral {g a : Matrix n n ℂ} (ha_acc : (a�
     weightMinors_neg (ha_acc.conjTranspose_mul_mul (GeneralLinearGroup.det_ne_zero _)).det_ne_zero,
     h_inv, conj_weightMinors, mul_one]
 
+/-- For signs `ε : n → ℤˣ`, the subalgebra `blockDiagAlg ε` of matrices commuting with
+`diag ε` (the block-diagonal matrices) is closed under conjugate transpose. -/
 lemma DiscreteSeries.conjTranspose_mem_blockDiagAlg {X : Matrix n n ℂ} (hX : X ∈ blockDiagAlg ε) :
     Xᴴ ∈ blockDiagAlg ε :=
   mem_blockDiagAlg.2 fun i j hij ↦ by simp [mem_blockDiagAlg.1 hX j i hij.symm]
