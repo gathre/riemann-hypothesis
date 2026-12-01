@@ -54,9 +54,13 @@ section
 variable {M : ℕ → Type*} [∀ j : ℕ, AddCommGroup (M j)] [∀ j : ℕ, Module R (M j)]
   (L : ∀ j : ℕ, M j →ₗ[R] M (j + 1))
 
+/-- For linear maps `L j : M j → M (j + 1)` of `R`-modules, the composite of length
+`0` is the identity: `compUpTo L 0 x = x`. -/
 lemma New.compUpTo_zero_apply (x : M 0) : compUpTo L 0 x = x :=
   rfl
 
+/-- For linear maps `L j : M j → M (j + 1)` of `R`-modules, the composite
+`L j ∘ ⋯ ∘ L 0` of length `j + 1` applies `L j` after the composite of length `j`. -/
 lemma New.compUpTo_succ_apply (j : ℕ) (x : M 0) : compUpTo L (j + 1) x = L j (compUpTo L j x) :=
   rfl
 
@@ -117,9 +121,12 @@ def pure (j : ℕ) : TensorChain S j :=
   compUpTo (M := fun i : ℕ ↦ TensorChain S i)
     (fun i : ℕ ↦ TensorProduct.mk ℂ (S i) (TensorChain S i) (f i)) j (1 : ℂ)
 
+/-- For a family of vectors `f`, the pure tensor `pure f 0` of length `0` is `1 : ℂ`. -/
 lemma pure_zero : pure f 0 = (1 : ℂ) :=
   rfl
 
+/-- For a family of vectors `f` and a natural number `j`, the pure tensor
+`f j ⊗ ⋯ ⊗ f 0` of length `j + 1` is `f j` tensored with the pure tensor of length `j`. -/
 lemma pure_succ (j : ℕ) : pure f (j + 1) = f j ⊗ₜ[ℂ] pure f j :=
   rfl
 
@@ -136,6 +143,8 @@ def lift (x : M 0) : ∀ j : ℕ, TensorChain S j →ₗ[ℂ] M j
   | 0 => toSpanSingleton ℂ (M 0) x
   | j + 1 => TensorProduct.lift ((b j).compl₂ (lift x j))
 
+/-- For bilinear steps `b` and `x` in `M 0`, the lift of length `0` sends a complex
+scalar `c` to `c • x`. -/
 lemma lift_zero_apply (x : M 0) (c : ℂ) : lift b x 0 c = c • x :=
   rfl
 
