@@ -124,19 +124,26 @@ lemma n_succ (j : ℕ) : D.n (j + 1) = D.n j + (D.t + 1) := by grind [n]
 
 lemma k_le_n (j : ℕ) : D.k ≤ D.n j := by simp [n]
 
+/-- For data `D` and any natural number `j`, each rank `n_j` is positive. -/
 lemma n_pos (j : ℕ) : 0 < D.n j := D.k_pos.trans_le (D.k_le_n j)
 
 /-- Each rank `n_j = k + j (t + 1)` is even, as `k` is even and `t` is odd. -/
 lemma n_even (j : ℕ) : Even (D.n j) := D.k_even.add (D.t_odd.add_one.mul_left j)
 
+/-- For data `D`, an infinite place `τ`, and natural numbers `j` and `i`,
+`κ_{j+i}(τ) = κ_j(τ) + i Δ`. -/
 lemma liftWeight_add (j : ℕ) (τ : D.Φ) (i : ℕ) :
     D.liftWeight (j + i) τ = D.liftWeight j τ + i * D.gap := by
   simp only [liftWeight_eq]
   ring
 
+/-- For data `D`, an infinite place `τ`, and a natural number `j`,
+`κ_{j+1}(τ) = κ_j(τ) + Δ`. -/
 lemma liftWeight_succ (j : ℕ) (τ : D.Φ) : D.liftWeight (j + 1) τ = D.liftWeight j τ + D.gap := by
   rw [liftWeight_add, one_mul]
 
+/-- For data `D`, an infinite place `τ`, and any natural number `j`, each weight
+`κ_j(τ)` is at least `Δ / 2`. -/
 lemma halfGap_le_liftWeight (j : ℕ) (τ : D.Φ) :
     D.halfGap ≤ D.liftWeight j τ := by simp [liftWeight_eq]
 
@@ -234,6 +241,7 @@ lemma liftDiagram_succ (j : ℕ) (τ : D.Φ) {p : ℕ} (hp : p < D.n (j + 1)) :
 lemma columnCount_one (τ : D.Φ) : D.columnCount τ 1 = D.firstRowExcess τ := by
   simp [columnCount, firstRowExcess]
 
+/-- For data `D`, the rank `k = n_0` is greater than `1`. -/
 lemma one_lt_k : 1 < D.k := by grind [D.ten_thousand_le_m, D.hundred_mul_m_le_k]
 
 /-- There are `κ_1 - n_1 / 2` columns of height `k`; this number is not negative. -/
