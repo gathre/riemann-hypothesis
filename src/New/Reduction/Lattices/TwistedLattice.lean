@@ -67,6 +67,8 @@ abbrev place : PadicPlace ι.prime := ⟨complexToCp ι.iso⟩
 /-- The valuation ring `𝒪_ι` of the valuation that `ι` induces on `ℂ`. -/
 abbrev integers : ValuationSubring ℂ := (NormedField.valuation.comap ι.place.ιₚ).valuationSubring
 
+/-- For a pair `ι` of a prime and an isomorphism `ℂ ≃ ℚ̄_l`, the conjugate `ῑ = ι.conj`
+satisfies `ῑ z = ι z̄` for every complex number `z`. -/
 lemma conj_snd_apply (z : ℂ) : ι.conj.iso z = ι.iso (starRingEnd ℂ z) := rfl
 
 /-- The embedding `ℂ → ℂ_l` given by `ι ∣ l` induces the same absolute value on `ℂ` as `ι`. -/
@@ -157,6 +159,10 @@ def integralVectors (ι : PrimePadicIso) : Submodule ι.integers V :=
   ⨅ (ξ : T) (_ : L.IsAllowed ι.prime ξ),
     (L.lattice ξ ι).comap ((L.lift ξ).restrictScalars ι.integers)
 
+/-- For a twisted lattice `L` on a complex vector space `V`, a vector `y` of `V` is
+integral at `ι` (`y ∈ L.integralVectors ι`) if and only if, for every twist `ξ`
+allowed at `l = ι.prime`, its image `Θ_ξ y` lies in the integral vectors of the
+space of `ξ` at `ι`. -/
 lemma mem_integralVectors {L : TwistedLattice V T} {ι : PrimePadicIso} {y : V} :
     y ∈ L.integralVectors ι ↔ ∀ ξ : T, L.IsAllowed ι.prime ξ → L.lift ξ y ∈ L.lattice ξ ι := by
   simp [integralVectors]
@@ -175,6 +181,9 @@ def IndexLe (y : S → V) (δ : ℝ) : Prop :=
 
 variable {L}
 
+/-- For a twisted lattice `L` on `V`, a family `y : S → V` indexed by a finite type
+`S`, and real numbers `δ ≤ δ'`, if `y` has index at most `δ`, then it has index at
+most `δ'`. -/
 lemma IndexLe.mono {y : S → V} {δ δ' : ℝ} (hy : L.IndexLe y δ) (hδ : δ ≤ δ') : L.IndexLe y δ' := by
   obtain ⟨e, he_nonneg, he_sum, hu⟩ := hy
   exact ⟨e, he_nonneg, fun U hU ↦ (he_sum U hU).trans hδ, hu⟩
@@ -343,6 +352,8 @@ def volume (ξ : T) : ℂ := (L.lift ξ).normDet ^ 2
 
 variable {L}
 
+/-- For a twisted lattice `L` and a twist `ξ` whose lift `L.lift ξ` is injective, the
+volume `L.volume ξ` is nonzero. -/
 lemma volume_ne_zero {ξ : T} (h_inj : Function.Injective (L.lift ξ)) : L.volume ξ ≠ 0 := by
   simp [volume, LinearMap.normDet_eq_zero_iff_ker_ne_bot, LinearMap.ker_eq_bot.2 h_inj]
 
