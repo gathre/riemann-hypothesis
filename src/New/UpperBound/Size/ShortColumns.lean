@@ -652,6 +652,9 @@ the units of the residue field. -/
 def scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlaces) : unitary (𝔸f D.E) :=
   (D.exists_isScalingAt_valuation_pow_iff w).choose
 
+/-- For parameters `P`, data `D`, and a place `w` dividing `π`, the chosen element
+`z_w = D.scalingGenerator w` is a scaling at `w`: an integral idele of norm one that is
+`1` off `w` and its conjugate. -/
 lemma isScalingAt_scalingGenerator {P : Parameters} (D : Data P) (w : D.piNPlaces) :
     D.IsScalingAt w (D.scalingGenerator w) :=
   (D.exists_isScalingAt_valuation_pow_iff w).choose_spec.1
@@ -749,6 +752,8 @@ lemma algFormCentralRep_scalingGenerator_pow {P : Parameters} (D : Data P) {j : 
   rw [coe_algFormCentralRep_apply]
   simpa using mem_levelSpace.1 φ.property ⟨_, h_mem⟩
 
+/-- For parameters `P`, data `D`, and a place `w` dividing `π`, the `(D.N - 1)`-th
+power of `D.centralRep (D.scalingGenerator w)` is the identity `1`. -/
 lemma centralRep_scalingGenerator_pow_eq_one {P : Parameters} (D : Data P) (w : D.piNPlaces) :
     D.centralRep (D.scalingGenerator w) ^ (D.N - 1) = 1 :=
   D.algFormCentralRep_scalingGenerator_pow w
@@ -758,6 +763,7 @@ lemma centralRep_scalingGenerator_pow_eq_one {P : Parameters} (D : Data P) (w : 
 def ramifiedSourceForms {P : Parameters} (D : Data P) : Submodule ℂ D.SourceForm :=
   ⨅ w : D.piNPlaces, LinearMap.ker (∑ i ∈ range (D.N - 1), D.centralRep (D.scalingGenerator w) ^ i)
 
+/-- For parameters `P` and data `D`, the complex number `D.N - 1` is nonzero. -/
 lemma cast_N_sub_one_ne_zero {P : Parameters} (D : Data P) : (↑(D.N - 1) : ℂ) ≠ 0 :=
   Nat.cast_ne_zero.2 (Nat.sub_ne_zero_of_lt D.N_prime.one_lt)
 
@@ -922,6 +928,8 @@ lemma _root_.New.finrank_ker_mul_le {V : Type} [AddCommGroup V] [Module ℂ V] [
   rw [End.mul_eq_comp, LinearMap.ker_comp]
   exact_mod_cast h_rank
 
+/-- For parameters `P` and data `D`, the ramifying operator `D.ramifyingOp ∅` over
+the empty set of places is the identity `1`. -/
 lemma ramifyingOp_empty {P : Parameters} (D : Data P) : D.ramifyingOp ∅ = 1 := by
   simp [ramifyingOp]
 
