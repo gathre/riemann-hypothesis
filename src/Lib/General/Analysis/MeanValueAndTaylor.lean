@@ -119,15 +119,20 @@ namespace New
 noncomputable def taylorAtZero (f : ℂ → ℂ) : PowerSeries ℂ :=
   PowerSeries.mk fun n ↦ iteratedDeriv n f 0 / n.factorial
 
+/-- For a function `f : ℂ → ℂ` and a natural number `n`, the `n`-th coefficient of the
+Taylor series `taylorAtZero f` is `f⁽ⁿ⁾(0)/n!`. -/
 @[simp]
 lemma coeff_taylorAtZero {f : ℂ → ℂ} (n : ℕ) :
     coeff n (taylorAtZero f) = iteratedDeriv n f 0 / n ! :=
   coeff_mk n _
 
+/-- For a function `f : ℂ → ℂ`, the constant coefficient of `taylorAtZero f` is `f 0`. -/
 @[simp]
 lemma constantCoeff_taylorAtZero {f : ℂ → ℂ} : constantCoeff (taylorAtZero f) = f 0 := by
   simp [taylorAtZero]
 
+/-- For a complex constant `c`, the Taylor series at `0` of the constant function `c`
+is the constant power series `C c`. -/
 @[simp]
 lemma taylorAtZero_const (c : ℂ) : (taylorAtZero fun _ : ℂ ↦ c) = C c := by
   ext ⟨_ | n⟩ <;> simp [iteratedDeriv_const]
