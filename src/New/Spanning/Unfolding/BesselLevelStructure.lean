@@ -511,6 +511,8 @@ def idOrInvAdjoint (b : Bool) : MulAut (Matrix 𝔰.BesselIndex 𝔰.BesselIndex
   if b then S.invAdjoint else 1
 
 
+/-- For filling data `S` and a commutative ring `F`, `S.idOrInvAdjoint true` is
+the automorphism `s ↦ J⁻¹ s⁻ᵀ J` (`S.invAdjoint`). -/
 lemma idOrInvAdjoint_true : S.idOrInvAdjoint (F := F) true = S.invAdjoint := rfl
 
 /-- For a chosen place w, of norm p₀ or p₁, and a Boolean, the ring homomorphism from the integral
@@ -521,9 +523,13 @@ def reduceAboveM (x : (Σ i : Fin 2, S.chosenPlaces i) × Bool) :
   if x.2 then (reduceAt (x.1.snd : FinPlace E)).comp (starRingEnd (Ô E))
   else reduceAt (x.1.snd : FinPlace E)
 
+/-- For filling data `S` and a chosen place `w` of norm `p₀` or `p₁`,
+`S.reduceAboveM (w, false)` is reduction modulo `w`. -/
 lemma reduceAboveM_false (p : Σ i : Fin 2, S.chosenPlaces i) :
     S.reduceAboveM (p, false) = reduceAt (p.snd : FinPlace E) := rfl
 
+/-- For filling data `S` and a chosen place `w` of norm `p₀` or `p₁`,
+`S.reduceAboveM (w, true)` is conjugation followed by reduction modulo `w`. -/
 lemma reduceAboveM_true (p : Σ i : Fin 2, S.chosenPlaces i) :
     S.reduceAboveM (p, true) = (reduceAt (p.snd : FinPlace E)).comp (starRingEnd (Ô E)) := rfl
 
@@ -570,8 +576,11 @@ lemma intGL_map_reduceAboveM (k : S.latticeStabilizer) (i : Fin 2) (w : S.chosen
   -- both sides are now the products in `h_unitary`
   simpa only [Units.val_mul, h_conj, h_inv, IsUnit.unit_spec] using h_unitary
 
+/-- For filling data `S`, the underlying finite adele of `S.ideleM` is the level
+`S.M`. -/
 lemma ideleM_val : S.ideleM.val = S.M := by simp [ideleM]
 
+/-- For filling data `S`, the finite adele `S.ideleM` is integral (lies in `Ô E`). -/
 lemma ideleM_mem : (S.ideleM : 𝔸f E) ∈ Ô E := by simp [ideleM, mul_mem]
 
 /-- The ring `Ô E` of integral finite adeles is self-dual for the character
