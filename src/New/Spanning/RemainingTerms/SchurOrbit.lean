@@ -239,6 +239,8 @@ def IsLatticeTranslate (c : S.Classes) (γ p₀ p : S.G E) (l : Matrix 𝔰.κ (
         fromRows (fromRows (S.M • (l * (isotropicRows (S.frameProducts γ)).submatrix
           (initialIsotropicIndex j) id)) 0) 0
 
+/-- For filling data `S` and a rank `j`, the shift `S.eichlerShift j`, as a function
+of its parameter `x`, is measurable. -/
 @[fun_prop]
 lemma measurable_eichlerShift : Measurable (S.eichlerShift j) := by
   unfold eichlerShift
@@ -714,6 +716,8 @@ lemma kernelBound_le (h_rank : S.HasCellRank j γ) (hj : j ≠ 0) (v : NumberFie
     _ = _ := by ring
 
 omit [S.IsAdmissible] [HasPrimitiveRoot5040 E] in
+/-- Let `S` be filling data, `j` a rank and `γ` a rational point. If `0 ≤ S.b`,
+then `S.kernelBound j γ v` is nonnegative at every infinite place `v`. -/
 lemma kernelBound_nonneg (hb : 0 ≤ S.b) (v : NumberField.InfinitePlace E) :
     0 ≤ S.kernelBound j γ v := by
   unfold kernelBound
