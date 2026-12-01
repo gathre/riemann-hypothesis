@@ -204,11 +204,17 @@ of S ∪ S̄ and replaces the others by 1. -/
 def Gf.componentOn : Gf E n →* Gf E n := U.cutAt (idem_mul_self S.conjClosure) star_idem_conjClosure
 
 open scoped Classical in
+/-- For a CM number field `E`, a finite index type `n`, a set `S` of finite places, an
+element `g` of `Gf E n` and a finite place `w`, the component of `componentOn n S g` at `w`
+is `g.atPlace w` if `w ∈ S ∪ S̄` and `1` otherwise. -/
 @[simp]
 lemma Gf.atPlace_componentOn :
     (componentOn n S g).atPlace w = if w ∈ S.conjClosure then g.atPlace w else 1 :=
   map_evalAt_cutGL w S.conjClosure g.val
 
+/-- For a CM number field `E`, a finite index type `n`, a set `S` of finite places and an
+element `g` of `Gf E n`, `componentOn n S g` is supported on `S ∪ S̄` (lies in
+`supportedOn n S`). -/
 lemma Gf.componentOn_mem_supportedOn : componentOn n S g ∈ supportedOn n S := by simp_all
 
 lemma Gf.componentOn_mem_stdLevel (hg : g ∈ stdLevel E n) : componentOn n S g ∈ stdLevel E n := by
@@ -383,6 +389,8 @@ lemma signMatrix_sum (s : m → ℤˣ) (t : n → ℤˣ) :
     fromBlocks (signMatrix s) 0 0 (signMatrix t) = signMatrix (n := m ⊕ n) (s ⊕ᵥ t) := by
   simp [signMatrix]
 
+/-- For an index type `n` with decidable equality and signs `s : n → ℤˣ`, negating the
+signs negates the diagonal sign matrix: `signMatrix (-s) = -signMatrix s`. -/
 @[simp]
 lemma signMatrix_neg (s : n → ℤˣ) : signMatrix (-s) = -signMatrix (n := n) s := by simp [signMatrix]
 
@@ -488,6 +496,9 @@ section
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] (e : n ≃ m) (h : s ∘ e.symm = t)
   (g : G E s)
 
+/-- For a CM number field `E`, an index type `n`, signs `s : n → ℤˣ` and an element `g` of
+`G E s`, viewing `g` in the group `G E (-s)` via `neg` does not change its matrix over
+the adeles. -/
 @[simp]
 lemma G.adeleMatrix_neg : (neg g).adeleMatrix = g.adeleMatrix := by ext <;> rfl
 
