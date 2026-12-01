@@ -194,6 +194,8 @@ def HasSimpleZero (g : GL n (LocField w)) : Prop :=
 abbrev residueKer (z : Matrix m n (LocField w)) : Submodule (ResField w) (n → ResField w) :=
   (z.map residueOrZero).mulVecLin.ker
 
+/-- For a finite place `w` and a local integer `y` in `LocInt w`, `residueOrZero y.val`
+is the residue of `y` in `k_w`. -/
 lemma residueOrZero_coe (y : LocInt w) : residueOrZero y.val = residue (LocInt w) y :=
   dite_eq_left y.prop
 
@@ -205,6 +207,8 @@ lemma residueOrZero_eq_zero {x : LocField w} : residueOrZero x = 0 ↔ v x ≠ 1
   -- An integral element has residue `0` exactly when its valuation is `< 1`.
   exact (forall_congr' fun _ ↦ residue_eq_zero_iff_valuation_lt_one).trans (by grind)
 
+/-- For a finite place `w` and an integral element `x` of `LocField w` (`v x ≤ 1`),
+`residueOrZero x = 0` if and only if `v x < 1`. -/
 lemma residueOrZero_eq_zero_iff_lt {x : LocField w} (hx_le : v x ≤ 1) :
     residueOrZero x = 0 ↔ v x < 1 :=
   residueOrZero_eq_zero.trans hx_le.lt_iff_ne.symm
@@ -346,6 +350,8 @@ lemma exists_residueKer_eq_and_inv_mul_mem_localIntGL (hg : g ∈ basicDoubleCos
     h_red, h_comap, LinearMap.ker_comp]
 
 omit [DecidableEq n] in
+/-- For a finite place `w` and a subspace `U` of `k_w^n`, there exists a finite subset
+`s` of `n` whose cardinality equals `finrank (ResField w) U`. -/
 lemma exists_card_eq_finrank : ∃ s : Finset n, #s = finrank (ResField w) U := by
   obtain ⟨s, -, hs⟩ := exists_subset_card_eq (U.finrank_le.trans_eq (finrank_pi _))
   exact ⟨s, hs⟩
@@ -373,10 +379,14 @@ double coset, K = GL_n(O_w). -/
 def basicCosetRep : GL n (LocField w) :=
   (exists_mem_basicDoubleCoset_residueKer_eq U).choose
 
+/-- For a finite place `w` and a subspace `U` of `k_w^n`, `basicCosetRep U` belongs to
+`basicDoubleCoset n w (finrank (ResField w) U)`. -/
 lemma basicCosetRep_mem_basicDoubleCoset :
     basicCosetRep U ∈ basicDoubleCoset n w (finrank (ResField w) U) :=
   (exists_mem_basicDoubleCoset_residueKer_eq U).choose_spec.left
 
+/-- For a finite place `w` and a subspace `U` of `k_w^n`, the kernel of the reduction
+modulo `w` of `basicCosetRep U` is `U`. -/
 lemma residueKer_basicCosetRep : residueKer (basicCosetRep U).val = U :=
   (exists_mem_basicDoubleCoset_residueKer_eq U).choose_spec.right
 
