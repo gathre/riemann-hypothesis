@@ -198,6 +198,8 @@ is `u.down`. -/
 def Gm : AbFunctor CommRingCat :=
   liftCoeff (forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙ CommGrpCat.toAddCommGrp)
 
+/-- For a commutative ring `A`, two elements `u` and `v` of `Gm A` are equal if and
+only if their underlying units have the same ring element `u.down.val = v.down.val`. -/
 lemma Gm.ext {A : CommRingCat} {u v : Gm A} : u = v ↔ u.down.val = v.down.val :=
   ULift.ext_iff.trans Units.ext_iff
 
@@ -264,6 +266,8 @@ def extension : ShortComplex (AbFunctor C) where
         rfl }
   zero := NatTrans.ext (funext fun _ ↦ AddCommGrpCat.hom_ext (AddMonoidHom.ext fun _ ↦ rfl))
 
+/-- For a 1-cocycle datum `D` from `F` to `G`, the associated sequence `D.extension`
+of `F` by `G` is short exact. -/
 lemma shortExact_extension : D.extension.ShortExact := by
   -- at each object `c` the sequence is `G c → G c × F c → F c`, by `inl` and `snd`
   refine (shortExact_of_app (fun c ↦ ?_) (fun c ↦ ?_) fun c ↦ ?_).2
@@ -400,6 +404,8 @@ noncomputable def contraction : ExteriorAlgebra T M →ₛₗ[a] ExteriorAlgebra
     dsimp only [Function.comp_apply]
     rw [exteriorMap_smul, map_smul, map_smul]
 
+/-- For a semilinear map `φ : M → T' × M'`, the contraction `contraction φ` vanishes
+on `1`. -/
 @[simp]
 lemma contraction_one : contraction φ 1 = 0 := by
   dsimp only [contraction, LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply]
