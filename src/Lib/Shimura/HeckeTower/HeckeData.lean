@@ -83,6 +83,8 @@ def spanOn (D : Set G) : Submodule k k[G] := span k (of k G '' D)
 
 variable {k} {a b : k[G]} {W : Type*} [AddCommGroup W] [Module k W]
 
+/-- Let `π` be a representation of `G` on a `k`-module `W`. Then `a = ∑ a_g [g]` in
+`k[G]` acts on `W` by `∑ a_g π(g)`, the sum over the support of `a`. -/
 lemma asAlgebraHom_eq_sum_support (π : Representation k G W) :
     π.asAlgebraHom a = ∑ g ∈ a.coeff.support, a.coeff g • π g :=
   rfl
@@ -267,6 +269,9 @@ polynomial with value `1` at the `i`-th listed root of the characteristic polyno
 abbrev markedReflection (y : GL n E) (i : n) : Matrix n n ℂ :=
   eigenReflection True y i
 
+/-- For `y ∈ GL_n(E)` and an index `i`, `markedReflection y i` is `Q(Φ v₀ (y))`, where
+`Q` is the Lagrange polynomial with value `1` at the `i`-th listed root of the
+characteristic polynomial of `y` and `-1` at the others. -/
 lemma markedReflection_eq_aeval (y : GL n E) (i : n) :
     markedReflection y i = aeval (y.val.map (Φ v₀))
       (Lagrange.interpolate Finset.univ (numberedRoots (Φ v₀) y.val.charpoly)
@@ -835,6 +840,7 @@ def IsNeat : Prop :=
     x⁻¹ * toFinGL y * x ∈ levelGU n 𝔑 → ratConj y ℓ = ℓ → y = 1
 
 omit [Nonempty n] in
+/-- If the level `𝔑 ∈ O_E` is neat for `GL_n` (`IsNeat n 𝔑`), then `𝔑 ≠ 0`. -/
 lemma IsNeat.ne_zero (h_neat : IsNeat n 𝔑) : 𝔑 ≠ 0 :=
   h_neat.1
 
