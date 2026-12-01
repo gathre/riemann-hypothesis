@@ -116,6 +116,8 @@ def holomorphicCoord : (ι → ℂ) →L[ℝ] ι → ℂ :=
   (1 +
     mulVecBilin ℝ ℝ (posProj ε) * ((starL' ℝ).toLinearEquiv.toLinearMap - 1)).toContinuousLinearMap
 
+/-- For signs `ε : ι → ℤˣ` and `x : ι → ℂ`, the `i`-th coordinate of `holomorphicCoord ε x`
+is the conjugate of `x i` if `ε i = 1`, and `x i` otherwise. -/
 lemma holomorphicCoord_eq : holomorphicCoord ε x = fun i : ι ↦
   if ε i = 1 then star x i else x i := by
   aesop (add simp [holomorphicCoord, posProj]) (add simp mulVec_diagonal)
@@ -189,6 +191,8 @@ lemma posProj_mul_self :
   ⟨posProj_mul_posProj, conjTranspose_posProj, conjTranspose_signMatrix⟩
 
 omit [Fintype ι] in
+/-- For signs `ε : ι → ℤˣ`, the sign matrix `signMatrix ε` equals
+`posProj ε - (1 - posProj ε)`. -/
 theorem signMatrix_eq_posProj_sub : signMatrix ε = posProj ε - (1 - posProj ε) := by
   -- Both sides are diagonal; compare the entries where εᵢ = 1 and where εᵢ = -1.
   rw [signMatrix, posProj, ← diagonal_one, diagonal_sub, diagonal_sub]
