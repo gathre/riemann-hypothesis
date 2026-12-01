@@ -249,6 +249,8 @@ def sUnits : Submodule ℤ (DiscreteUnits Ω) :=
     (Submodule.pi {B : ClosurePlace | B N = 1} fun B ↦ B.unitGroup.toAddSubgroup.toIntSubmodule)
 
 variable {N} in
+/-- An element `x` of `DiscreteUnits Ω` is an `N`-unit (`x ∈ sUnits N`) if and only if
+it has valuation `1` at every closure place `B` with `B N = 1`. -/
 lemma mem_sUnits_iff {x : DiscreteUnits Ω} :
     x ∈ sUnits N ↔ ∀ B : ClosurePlace, B N = 1 → B (x.toMul : Ω) = 1 :=
   Iff.rfl
