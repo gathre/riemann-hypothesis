@@ -115,6 +115,8 @@ abbrev Lagrangian : Type :=
 
 variable {S p} (D₁ : S.Splitting S₁ r) {A : Matrix n r E}
 
+/-- For a splitting `D₁` of `S` and a hermitian space `T`, the slice `D₁.homSlice T 0`
+at `0` equals the zero term `(D₁.homSource T).zeroTerm`. -/
 lemma homSlice_zero : D₁.homSlice T 0 = (D₁.homSource T).zeroTerm := by
   ext
   simp [homSlice]
@@ -122,6 +124,8 @@ lemma homSlice_zero : D₁.homSlice T 0 = (D₁.homSource T).zeroTerm := by
 attribute [scoped simp] homSlice_zero
 
 omit [WeilData E] [DecidableEq n] in
+/-- For a matrix `A` over `E` and a vector `y : n → E`, `x* y = 0` for every `x` in
+`colSpan A` if and only if `Aᴴ *ᵥ y = 0`. -/
 @[local simp↓]
 lemma forall_colSpan_dot_eq_zero_iff {y : n → E} :
     (∀ x ∈ colSpan A, star x ⬝ᵥ y = 0) ↔ Aᴴ *ᵥ y = 0 := by
@@ -162,6 +166,8 @@ def CompleteSplitting.lagrangian : Lagrangian S :=
                      exists_mulVec_add_mulVec_of_orthogonal P⟩
 
 omit [WeilData E] in
+/-- Two Lagrangians `L` and `L'` of a hermitian space `S` satisfying `L.val ≤ L'` are
+equal. -/
 lemma Lagrangian.eq_of_le {L L' : Lagrangian S} (h_le : L.val ≤ L') : L = L' :=
   Subtype.ext (h_le.antisymm fun y hy ↦
     (L.property y).2 fun x hx ↦ (L'.property y).1 hy x (h_le hx))
@@ -210,6 +216,8 @@ abbrev Lagrangian.numPlanes : ℕ := L.completeSplitting.val.fst
 abbrev Lagrangian.chosenSplitting : CompleteSplitting S (Fin L.numPlanes) :=
   L.completeSplitting.val.snd
 
+/-- For a Lagrangian `L` of a hermitian space `S`, the Lagrangian attached to its
+chosen complete splitting `L.chosenSplitting` is `L`. -/
 lemma Lagrangian.lagrangian_chosenSplitting (L : Lagrangian S) :
     L.chosenSplitting.lagrangian = L :=
   L.completeSplitting.property
