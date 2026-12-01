@@ -88,10 +88,12 @@ lemma piM_mul_star : D.piM * star D.piM = D.M := by
   rw [star_star, ← h_conj, ← map_mul, mul_comm, D.piMBar_mul_star]
   simp [M]
 
+/-- For admissible data `D`, the integer `D.piMBar` of `K` is nonzero. -/
 @[simp]
 lemma piMBar_ne_zero : D.piMBar ≠ 0 := fun h_zero ↦ by
   simpa [h_zero, NeZero.ne] using D.piMBar_mul_star
 
+/-- For admissible data `D`, the conjugate integer `D.piM` in `𝓞_E` is nonzero. -/
 lemma piM_ne_zero : D.piM ≠ 0 := by simp
 
 /-- The data `D` carry two distinct primes p₀, p₁ and an integer `D.piMBar` of K of norm p₀p₁;
@@ -130,6 +132,7 @@ degree one. -/
 lemma q_eq_levelPrime (hw : ↑(D.levelPrime i) ∈ w.asIdeal) : w.q = D.levelPrime i :=
   q_eq_of_modEq_one (D.levelPrime_modEq_one i) hw
 
+/-- For admissible data `D`, the set of chosen finite places of `D.E` is finite. -/
 lemma finite_isChosen : {w : FinPlace D.E | D.IsChosen w}.Finite := by
   simp [IsChosen, ← dvd_span_singleton, finite_factors]
 
@@ -152,6 +155,8 @@ lemma exists_mulChar_orderOf_eq_sq_of_isChosen (hw : D.IsChosen w) :
 def chiMLocalRoot (h : D.IsChosen w) : MulChar (ResField w) ℂ :=
   (D.exists_mulChar_orderOf_eq_sq_of_isChosen h).choose
 
+/-- For admissible data `D` and a chosen place `w`, the character `D.chiMLocalRoot hw`
+has order `P.q₂ D.towerExp ^ 2`. -/
 lemma orderOf_chiMLocalRoot (hw : D.IsChosen w) :
     orderOf (D.chiMLocalRoot hw) = P.q₂ D.towerExp ^ 2 :=
   (D.exists_mulChar_orderOf_eq_sq_of_isChosen hw).choose_spec
@@ -167,6 +172,8 @@ q₂². -/
 lemma chiMLocal_of_isChosen (hw : D.IsChosen w) :
     D.chiMLocal w = D.chiMLocalRoot hw ^ P.q₂ D.towerExp := dite_eq_left hw
 
+/-- For admissible data `D` and a chosen place `w`, the residue character `D.chiMLocal w`
+has order `P.q₂ D.towerExp`. -/
 lemma orderOf_chiMLocal (hw : D.IsChosen w) : orderOf (D.chiMLocal w) = P.q₂ D.towerExp := by
   rw [D.chiMLocal_of_isChosen hw, orderOf_pow' _ (NeZero.ne _), D.orderOf_chiMLocalRoot hw, sq,
     Nat.gcd_mul_left_left, Nat.mul_div_cancel _ (NeZero.pos _)]
