@@ -99,9 +99,12 @@ lemma matrixToVec_vecToMatrix (y : m' × m → R) : matrixToVec (vecToMatrix y) 
 lemma matrixToVec_add [Add R] (x y : Matrix m' m R) :
   matrixToVec (x + y) = matrixToVec x + matrixToVec y := rfl
 
+/-- Converting the zero `m' × m` matrix over a type `R` with zero to a vector yields `0`. -/
 @[simp]
 lemma matrixToVec_zero [Zero R] : matrixToVec (0 : Matrix m' m R) = 0 := rfl
 
+/-- Converting a scalar multiple `c • x` of an `m' × m` matrix `x` to a vector scales the
+vector by `c`: `matrixToVec (c • x) = c • matrixToVec x`. -/
 @[simp]
 lemma matrixToVec_smul {M : Type*} [SMul M R] (c : M) (x : Matrix m' m R) :
     matrixToVec (c • x) = c • matrixToVec x := rfl
@@ -138,6 +141,8 @@ section
 variable {E : Type*} [Field E] [NumberField E] [NumberField.IsCMField E] (p : G E s × G E s')
   (g : G E s)
 
+/-- For a pair `p = (g, h)` in `G E s × G E s'`, the matrix over the adeles of `onHom p`
+is the Kronecker product `h.adeleMatrix ⊗ₖ g⁻¹.adeleMatrixᵀ`. -/
 @[simp]
 lemma G.adeleMatrix_onHom : (onHom p).adeleMatrix = p.2.adeleMatrix ⊗ₖ p.1⁻¹.adeleMatrixᵀ := rfl
 
@@ -147,6 +152,7 @@ lemma G.onHom_mulVec (x : n' × n → 𝔸 E) :
     (onHom p).adeleMatrix *ᵥ x =
       matrixToVec (p.2.adeleMatrix * vecToMatrix x * p.1⁻¹.adeleMatrix) := by simp
 
+/-- The action map `onHom` from `G E s × G E s'` to `G E (homSigns s s')` is continuous. -/
 @[fun_prop]
 lemma G.continuous_onHom : Continuous (onHom : G E s × G E s' → G E (homSigns s s')) := by
   rw [continuous_iff]
@@ -172,6 +178,8 @@ lemma G.onHom_fin (g : Gf E n) (h : Gf E n') :
     k = (1, k.2) := by
   simp [onHom_eq, mk_one_one, ← Pi.one_def]
 
+/-- The determinant map `det` from the adelic unitary group `G E s` to `unitary (𝔸 E)`
+is continuous. -/
 @[fun_prop]
 lemma G.continuous_det : Continuous (det : G E s → unitary (𝔸 E)) :=
   continuous_adeleMatrix.matrix_det.subtype_mk fun g : G E s ↦ (det g).property
