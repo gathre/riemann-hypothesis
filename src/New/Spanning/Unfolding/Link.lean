@@ -636,9 +636,15 @@ def linkTargetEquiv (γ : S.G E) : link γ ≃ₗ[E] (𝔰.MiddleIndex → E) :=
     (bijective_domRestrict_link fun _ hp h ↦
       eq_zero_of_linkSource_or_linkTarget_eq_zero hp (.inr h))
 
+/-- For a CM field `E`, shape `𝔰`, filling data `S`, and `γ : S.G E`, the equivalence
+`linkSourceEquiv γ` sends a pair `(y₀ + λ' z_N, y₀' + λ z_N)` in the link of `γ` to
+`y₀ + λ z⁺`, as `linkSource` does. -/
 lemma linkSourceEquiv_apply (γ : S.G E) (p : link γ) : linkSourceEquiv γ p = linkSource E 𝔰 p :=
   rfl
 
+/-- For a CM field `E`, shape `𝔰`, filling data `S`, and `γ : S.G E`, the equivalence
+`linkTargetEquiv γ` sends a pair `(y₀ + λ' z_N, y₀' + λ z_N)` in the link of `γ` to
+`y₀' + λ' z⁺`, as `linkTarget` does. -/
 lemma linkTargetEquiv_apply (γ : S.G E) (p : link γ) : linkTargetEquiv γ p = linkTarget E 𝔰 p :=
   rfl
 
@@ -676,6 +682,9 @@ theorem dotProduct_positiveGram_mulVec_linkIsometry (γ : S.G E) (a b : 𝔰.Mid
 def perpToPositive (γ : S.G E) : isotropicPerp γ →ₗ[E] (𝔰.MiddleIndex → E) :=
   (linkSource E 𝔰 ∘ₗ (linkMatrix γ).mulVecLin).domRestrict (isotropicPerp γ)
 
+/-- For a CM field `E`, shape `𝔰`, filling data `S`, `γ : S.G E`, and `y` in the
+orthogonal complement `isotropicPerp γ`, `perpToPositive γ` applies `linkSource` to the
+image of `y` under the matrix `linkMatrix γ`. -/
 lemma perpToPositive_apply (γ : S.G E) (y : isotropicPerp γ) :
     perpToPositive γ y = linkSource E 𝔰 (linkMatrix γ *ᵥ y) :=
   rfl
