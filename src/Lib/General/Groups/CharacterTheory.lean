@@ -176,6 +176,7 @@ lemma IsChar.mul (hχ : IsChar χ) (hψ : IsChar ψ) : IsChar (χ * ψ) := by
   obtain ⟨W, rfl⟩ := hψ
   exact ⟨CategoryTheory.MonoidalCategory.tensorObj V W, FDRep.char_tensor V W⟩
 
+/-- For a group `G`, any group homomorphism `l : G →* ℂ` is a character of `G`. -/
 lemma isChar_monoidHom (l : G →* ℂ) : IsChar l :=
   -- the one-dimensional representation in which `g` acts as multiplication by `l g`
   ⟨.of (.comp MonoidHom.smulOneHom l), funext fun g ↦ Algebra.trace_self_apply (l g)⟩
@@ -201,6 +202,7 @@ lemma IsChar.add (hχ : IsChar χ) (hψ : IsChar ψ) : IsChar (χ + ψ) := by
   obtain ⟨W, rfl⟩ := hψ
   exact ⟨.of (.prod V.ρ W.ρ), funext fun g ↦ trace_prodMap' (V.ρ g) (W.ρ g)⟩
 
+/-- For a group `G`, every element `f` of `virtualChars ℕ G` is a character of `G`. -/
 lemma isChar_of_mem_virtualChars (hf : f ∈ virtualChars ℕ G) : IsChar f := by
   -- The characters form an additive submonoid, which is therefore its own `ℕ`-span.
   let M : AddSubmonoid (G → ℂ) := ⟨⟨{χ : G → ℂ | IsChar χ}, IsChar.add⟩, isChar_zero⟩
@@ -213,12 +215,16 @@ lemma IsChar.comp (hχ : IsChar χ) {H : Type*} [Group H] (p : H →* G) : IsCha
   obtain ⟨V, rfl⟩ := hχ
   exact ⟨.of (V.ρ.comp p), rfl⟩
 
+/-- For a commutative semiring `S` with `ℂ` an `S`-algebra, every character `χ` of `G`
+lies in `virtualChars S G`. -/
 lemma IsChar.mem_virtualChars (hχ : IsChar χ) : χ ∈ virtualChars S G := subset_span hχ
 
+/-- Every character `χ` of a group `G` is a class function on `G`. -/
 lemma IsChar.isClassFunction (hχ : IsChar χ) : IsClassFunction χ := by
   obtain ⟨V, rfl⟩ := hχ
   exact V.char_conj
 
+/-- Every irreducible character `χ` of a group `G` is a character of `G`. -/
 lemma IsIrreducibleChar.isChar (hχ : IsIrreducibleChar χ) : IsChar χ :=
   hχ.imp fun _ h ↦ h.2
 
