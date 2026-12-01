@@ -106,9 +106,13 @@ lemma det_one_add_ne_zero (hX : ‖X‖ < 1) : (1 + X).det ≠ 0 := by
   have h_unit : IsUnit (1 - -X) := isUnit_one_sub_of_norm_lt_one (by rwa [norm_neg])
   simpa [isUnit_iff_isUnit_det] using h_unit
 
+/-- For a complex square matrix `X` with Hilbert–Schmidt norm `‖X‖ < 1`,
+`(1 + X) * (1 + X)⁻¹ = 1`. -/
 lemma one_add_mul_inv_one_add (hX : ‖X‖ < 1) : (1 + X) * (1 + X)⁻¹ = 1 :=
   mul_nonsing_inv _ (det_one_add_ne_zero hX).isUnit
 
+/-- For a complex square matrix `X` with Hilbert–Schmidt norm `‖X‖ < 1`,
+`(1 + X)⁻¹ * (1 + X) = 1`. -/
 lemma inv_one_add_mul_one_add (hX : ‖X‖ < 1) : (1 + X)⁻¹ * (1 + X) = 1 :=
   nonsing_inv_mul _ (det_one_add_ne_zero hX).isUnit
 
@@ -153,6 +157,8 @@ lemma hasDerivAt_integral_inv_one_add_smul_mul (hX : ‖X‖ ≤ 2⁻¹) {s : �
       (Set.uIcc_subset_uIcc_left (by simpa using hs))).intervalIntegrable
     ⟨Set.univ, Filter.univ_mem, h_meas.restrict⟩ (continuousAt_inv_one_add_smul_mul hX hs)
 
+/-- If complex square matrices `Y` and `X` commute, then for any real scalar `s`, `Y`
+commutes with `(1 + s • X)⁻¹`. -/
 lemma commute_inv_one_add_smul (hY : Commute Y X) (s : ℝ) : Commute Y (1 + s • X)⁻¹ := by
   simpa using Matrix.Commute.zpow_right ((Commute.one_right Y).add_right (hY.smul_right s)) (-1)
 
@@ -263,6 +269,8 @@ lemma exp_logOneAdd (hX : ‖X‖ ≤ 2⁻¹) : NormedSpace.exp (logOneAdd X) = 
     simp [← Matrix.exp_add_of_commute _ _ (Commute.refl (logOneAdd X)).neg_right]
   exact left_inv_eq_right_inv h_exp_inv (by simpa [L, G, logOneAdd] using h_const)
 
+/-- If a complex square matrix `X` has Hilbert–Schmidt norm at most `1 / 2`, then
+`det (1 + X) = exp (tr (logOneAdd X))`. -/
 lemma det_one_add_eq_exp_trace_logOneAdd (hX : ‖X‖ ≤ 2⁻¹) :
     (1 + X).det = cexp (logOneAdd X).trace := by
   rw [← det_exp, exp_logOneAdd hX]
@@ -293,6 +301,8 @@ coordinate projection onto the indices satisfying `p`. -/
 def coordProj (p : n → Prop) [DecidablePred p] : Matrix n n ℂ :=
   diagonal fun i : n ↦ if p i then 1 else 0
 
+/-- For a predicate `p` on a finite index type `n`, the coordinate projection
+`coordProj p` is a star projection. -/
 lemma isStarProjection_coordProj (p : n → Prop) [DecidablePred p] :
     IsStarProjection (coordProj p) := by
   simp [isStarProjection_iff', coordProj, star_eq_conjTranspose, Pi.star_def, ← ite_and, apply_ite]
