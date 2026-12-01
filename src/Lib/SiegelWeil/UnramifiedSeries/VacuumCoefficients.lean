@@ -77,6 +77,9 @@ def cosetRep (γ : Gf E n ⧸ localLevel n A) : supportedOn n A :=
   ⟨componentOn n A γ.out, componentOn_mem_supportedOn⟩
 
 omit [WeilData E] in
+/-- For a CM field `E`, a finite type `n` and a set `A` of finite places, let `Gf E n` be
+the finite adelic points. For a coset `q` of `localLevel n A` in `Gf E n`, the chosen
+representative `cosetRep q` projects back to `q`. -/
 lemma mk_cosetRep (q : Gf E n ⧸ localLevel n A) :
     ((cosetRep q).val : Gf E n ⧸ localLevel n A) = q := by
   conv_rhs => rw [← q.out_eq']
@@ -84,10 +87,14 @@ lemma mk_cosetRep (q : Gf E n ⧸ localLevel n A) :
   exact fun w hw ↦ by simp [cosetRep, atPlace_componentOn, hw]
 
 omit [WeilData E] in
+/-- For a CM field `E`, a finite type `n` and a set `A` of finite places, the subgroup
+`localLevel n A` of `Gf E n`, the points integral at the places of `A`, is open. -/
 lemma isOpen_coe_localLevel (A : Set (FinPlace E)) : IsOpen (localLevel n A : Set (Gf E n)) :=
   Subgroup.isOpen_mono stdLevel_le_localLevel isOpen_stdLevel
 
 omit [WeilData E] in
+/-- For a CM field `E`, a finite type `n` and a set `A` of finite places, the coset space
+`Gf E n ⧸ localLevel n A` of the finite adelic points is countable. -/
 lemma countable_quotient_localLevel (A : Set (FinPlace E)) :
     Countable (Gf E n ⧸ localLevel n A) := by
   have := QuotientGroup.discreteTopology (isOpen_coe_localLevel (n := n) A)
