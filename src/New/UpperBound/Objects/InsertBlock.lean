@@ -120,9 +120,13 @@ lemma IsSeparated.subset {ι : Type} {X : CentreSystem ι} {h : ℕ} (hX : X.IsS
 
 variable {ι : Type} [DecidableEq ι] {X : CentreSystem ι} {h : ℕ} {B : Finset ι} {c : ι} {y : ℤ}
 
+/-- For a centre system `X`, a finite set `B` of centres and a centre `c`, inserting `c`
+into `B` adds its block `X.block c` to `X.entries B`. -/
 lemma entries_insert : X.entries (insert c B) = X.entries B ∪ X.block c := by
   rw [entries, entries, biUnion_insert, union_comm (X.block c), union_assoc]
 
+/-- For a centre system `X`, a finite set `B` of centres and a centre `c ∉ B`, inserting
+`c` into `B` increases the rank `X.rank B` by `X.length c`. -/
 lemma rank_insert (hcB : c ∉ B) : X.rank (insert c B) = X.rank B + X.length c := by
   rw [rank, rank, sum_insert hcB, add_comm (X.length c), add_assoc]
 
