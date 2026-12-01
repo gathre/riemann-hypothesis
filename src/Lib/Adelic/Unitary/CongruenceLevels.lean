@@ -155,6 +155,8 @@ lemma reduceGL_surjective : Surjective (reduceGL (n := n) (w := w)) := fun s ↦
   -- The matrix `g`, read in GL_n(E_w), is integral, and its reduction is by definition that of `g`.
   exact ⟨⟨GeneralLinearGroup.map (LocInt w).subtype g, g, rfl⟩, rfl⟩
 
+/-- For a number field `E` and a nonzero integer `a` of `E`, the image of `a` in the
+finite adeles `𝔸f E` is a unit. -/
 lemma isUnit_algebraMap_finAdele (ha_ne : a ≠ 0) : IsUnit (a : 𝔸f E) :=
   (RingOfIntegers.coe_ne_zero_iff.2 ha_ne).isUnit.map (algebraMap E (𝔸f E))
 
@@ -325,6 +327,8 @@ def levelOf.reduction (w : ι → FinPlace E) (H : Subgroup (∀ i : ι, GL n (R
   ((reduceFamily w).comp (inclusion levelOf_le_stdLevel)).codRestrict H fun g ↦
     (mem_levelOf.1 g.property).2
 
+/-- For a CM field `E`, index type `n`, family of finite places `w`, and subgroup `H`
+of `∏_i GL_n(k_{w_i})`, elements of `K₀` trivial at every `w i` lie in `levelOf w H`. -/
 lemma inf_trivialOn_le_levelOf : stdLevel E n ⊓ trivialOn n (Set.range w) ≤ levelOf w H :=
   -- An element of the left side has component `1` at each `w i`, so it reduces to `1 ∈ H`.
   fun _ ⟨hg, h_trivial⟩ ↦ mem_levelOf.2 ⟨hg, H.ker_le_comap _ <| funext fun i ↦
