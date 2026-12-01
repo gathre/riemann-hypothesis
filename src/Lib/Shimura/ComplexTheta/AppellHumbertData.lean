@@ -61,6 +61,7 @@ instance : SMulCommClass ℂ ℝ ℂ := inferInstance
 
 instance : ContinuousAdd ℂ := inferInstance
 
+/-- For any real number `t`, the Fourier character value `𝐞 t` equals `exp (2πi t)`. -/
 @[simp]
 lemma coe_fourierChar_eq_exp (t : ℝ) : 𝐞 t = exp (2 * π * I * t) := by
   simp [Real.fourierChar_apply, mul_right_comm]
@@ -171,11 +172,16 @@ lemma differentiable_of_symm (h_symm : ∀ u v : V, B u v = B v u) : Differentia
     rw [h_symm (c • u) v, map_smul, h_symm v u, _root_.smul_apply]
   ({ B with map_smul' := h_smul } : V →L[ℂ] V →L[ℂ] ℂ).differentiable
 
+/-- For a form `B` on `V`, a vector `u` in `V`, and a complex-differentiable function `f`
+on `V`, the twisted translation `B.thetaShift u f` is complex-differentiable. -/
 @[fun_prop, local simp]
 lemma differentiable_thetaShift {f : V → ℂ} (hf : Differentiable ℂ f) :
     Differentiable ℂ (B.thetaShift u f) :=
   .mul (by fun_prop) (hf.comp (differentiable_id.add_const u))
 
+/-- For a form `B` on `V`, a continuous complex-linear map `φ : V' → V` and vectors `u`, `v`
+in `V'`, the Riemann form of the pullback `B.pullForm φ` at `(u, v)` is
+`B.riemannForm (φ u) (φ v)`. -/
 lemma riemannForm_pullForm (u v : V') :
     riemannForm (B.pullForm φ) u v = B.riemannForm (φ u) (φ v) :=
   rfl
@@ -199,10 +205,15 @@ lemma eq_zero_of_forall_fourierChar_eq_one {W : Type*} [AddCommGroup W] [Module 
   have h : (-1 : ℂ) = 1 := by simpa [hx, mul_right_comm _ _ (2⁻¹ : ℂ)] using h_exp x
   norm_num at h
 
+/-- For a form `B` on `V` and a function `f : V → ℂ`, the twisted translation by `0` leaves
+`f` unchanged: `B.thetaShift 0 f = f`. -/
 @[simp]
 lemma thetaShift_zero : B.thetaShift 0 f = f := by
   simp [funext_iff, thetaShift_apply]
 
+/-- For forms `B` and `B'` on `V`, a vector `u` in `V`, and functions `f` and `g` on `V`,
+the twisted translation for `B + B'` of `f * g` is the product of the twisted translation
+of `f` for `B` and that of `g` for `B'`. -/
 @[simp]
 lemma thetaShift_mul : (B + B').thetaShift u (f * g) = B.thetaShift u f * B'.thetaShift u g := by
   simp [funext_iff, thetaShift_apply, add_div, exp_add, exp_neg, fieldEq]
