@@ -153,6 +153,7 @@ abbrev swap : FockDualPair ε' ε ι where
   varEquiv := (Equiv.prodComm C R).trans T.varEquiv
 
 omit [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C] [Fintype ι] in
+/-- Applying `swap` twice to a Fock dual pair `T` returns `T`: `T.swap.swap = T`. -/
 theorem swap_swap : T.swap.swap = T := by
   simp only [swap, neg_neg]
   rfl
@@ -307,6 +308,8 @@ section
 
 omit [Fintype ι]
 
+/-- For rows `a` and `b` of a Fock dual pair `T`, the row action `T.oscRows` sends the matrix
+unit `E a b` to the operator `T.oscRowsUnit a b`. -/
 theorem oscRows_E (a b : R) : T.oscRows.E a b = T.oscRowsUnit a b := by
   simp [oscRows, E]
 
@@ -369,6 +372,8 @@ structure IsJointHighest (ν : R → ℤ) (ν' : C → ℤ) : Prop where
   isTermwiseHarmonic_swap : T.swap.IsTermwiseHarmonic Φ
 
 omit [Fintype R] [DecidableEq R] [Fintype C] [DecidableEq C] in
+/-- Swapping a Fock dual pair `T` negates its index sign function:
+`T.swap.indexSign = -T.indexSign`. -/
 theorem swap_indexSign : T.swap.indexSign = -T.indexSign := by
   ext i
   simp [pairSign, mul_right_comm T.globalSign]
