@@ -261,6 +261,8 @@ where `℘` has its poles. -/
 def _root_.PeriodPair.weierstrassPMulSq (L : PeriodPair) (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   if z ∈ L.lattice then deriv f z ^ 2 else ℘[L] z * f z ^ 2
 
+/-- For a period pair `L`, a complex function `f`, and a lattice point `z` in `L.lattice`,
+the value of `L.weierstrassPMulSq f` at `z` is `deriv f z ^ 2`. -/
 lemma _root_.PeriodPair.weierstrassPMulSq_of_mem {z : ℂ} (hz : z ∈ L.lattice) :
     L.weierstrassPMulSq f z = deriv f z ^ 2 :=
   ite_eq_left hz
@@ -466,6 +468,8 @@ lemma exists_odd_mem_thetaSpace_deriv_eq_one :
 def _root_.PeriodPair.σ (L : PeriodPair) : ℂ → ℂ :=
   (exists_odd_mem_thetaSpace_deriv_eq_one (L := L)).choose
 
+/-- For a period pair `L`, the sigma function `L.σ` belongs to the theta space for
+`L.hermitianForm` and the multiplier `sigmaSign L`. -/
 lemma sigma_mem_thetaSpace : L.σ ∈ L.hermitianForm.thetaSpace (sigmaSign L) :=
   exists_odd_mem_thetaSpace_deriv_eq_one.choose_spec.1
 
@@ -475,9 +479,12 @@ lemma sigma_add_of_mem_lattice {l : ℂ} (hl : l ∈ L.lattice) (z : ℂ) :
     L.σ (z + l) = sigmaSign L l * exp (L.hermitianForm l z + L.hermitianForm l l / 2) * L.σ z :=
   sigma_mem_thetaSpace.2 l hl z
 
+/-- For a period pair `L`, the sigma function `L.σ` is entire (complex differentiable). -/
 @[fun_prop]
 lemma differentiable_sigma : Differentiable ℂ L.σ := sigma_mem_thetaSpace.1
 
+/-- For a period pair `L` and any complex number `z`, the sigma function `L.σ` is odd:
+`L.σ (-z) = -L.σ z`. -/
 @[simp]
 lemma sigma_neg (z : ℂ) : L.σ (-z) = -L.σ z := by
   obtain ⟨-, h_odd, -⟩ := (exists_odd_mem_thetaSpace_deriv_eq_one (L := L)).choose_spec
@@ -490,6 +497,7 @@ lemma sigma_neg (z : ℂ) : L.σ (-z) = -L.σ z := by
   obtain ⟨-, -, h_deriv⟩ := (exists_odd_mem_thetaSpace_deriv_eq_one (L := L)).choose_spec
   exact h_deriv
 
+/-- For a period pair `L`, the sigma function `L.σ` is not identically zero. -/
 lemma _root_.PeriodPair.sigma_ne_zero : L.σ ≠ 0 :=
   fun h_zero ↦ by simpa [h_zero] using deriv_sigma_zero (L := L)
 
