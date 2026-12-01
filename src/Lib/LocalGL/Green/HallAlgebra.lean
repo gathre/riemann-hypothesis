@@ -218,6 +218,8 @@ lemma exists_equiv_simClassOf_out (g : End k V) :
 lemma dim_simClassOf : (simClassOf g).dim = finrank k V :=
   SimClass.dim_mk (k := k) _
 
+/-- For a finite-dimensional vector space `V` over `k` and an endomorphism `g` of `V`,
+the characteristic polynomial of `simClassOf g` equals that of `g`. -/
 @[simp]
 lemma charpoly_simClassOf : (simClassOf g).charpoly = g.charpoly :=
   charpoly_conj (finBasis k V).equivFun g
@@ -256,15 +258,23 @@ lemma Hall.mul_apply_eq_zero_of_dim_lt {m n : ℕ} (hf : ∀ c : SimClass k, c.d
   · have h_quot_lt : finrank k ((Fin c.out.1 → k) ⧸ W.val) < n := by omega
     rw [hh _ (dim_simClassOf.trans_lt h_quot_lt), mul_zero]
 
+/-- For a field `k`, elements `f` and `h` of `Hall k`, and a similarity class `c`,
+`(f + h) c = f c + h c`. -/
 @[simp]
 lemma Hall.add_apply (c : SimClass k) : (f + h) c = f c + h c := rfl
 
+/-- For a field `k` and a similarity class `c`, the zero element of `Hall k` evaluates
+to `0` at `c`. -/
 @[simp]
 lemma Hall.zero_apply (c : SimClass k) : (0 : Hall k) c = 0 := rfl
 
+/-- For a field `k`, an element `f` of `Hall k`, and a similarity class `c`,
+`(-f) c = -f c`. -/
 @[simp]
 theorem Hall.neg_apply (c : SimClass k) : (-f) c = -f c := rfl
 
+/-- For a field `k`, a complex scalar `a`, an element `f` of `Hall k`, and a similarity
+class `c`, `(a • f) c = a * f c`. -/
 @[simp]
 lemma Hall.smul_apply (a : ℂ) (c : SimClass k) : (a • f) c = a * f c := rfl
 
