@@ -425,6 +425,8 @@ lemma targetParameter_strictAnti : StrictAnti (D.targetParameter τ) := by
 lemma two_mul_targetParameter_le (n : ℕ) : 2 * D.targetParameter τ n ≤ D.k := by
   grind [targetParameter_eq]
 
+/-- For data `D`, an infinite place `τ` and any natural number `l`, the weight
+`D.liftWeight (l + 1) τ` is at least the gap `D.gap`. -/
 lemma gap_le_liftWeight_succ (l : ℕ) : D.gap ≤ D.liftWeight (l + 1) τ := D.nat_le_of_hasLogBound
 
 /-- For `l < l'`, the weight `D.liftWeight (l' + 1) τ` exceeds `D.liftWeight (l + 1) τ` by at least
@@ -503,6 +505,8 @@ lemma gridBlocks_succ_right_eq_insert_first (o i j : ℕ) :
     gridBlocks o i (j + 1) = insert (.inr o) (gridBlocks (o + 1) i j) := by
   ext (l | l) <;> grind [gridBlocks, inl_mem_disjSum, inr_mem_disjSum]
 
+/-- For data `D`, an infinite place `τ` and a boolean `z`, the stem of the grid centres
+`D.gridCentres τ z` has `D.r` elements, plus one if `z` is true. -/
 lemma card_stem_gridCentres (z : Bool) : #(D.gridCentres τ z).stem = D.r + z.toNat := by
   have h_inj : Injective fun n : ℕ ↦ 2 * D.targetParameter τ n + z.toNat :=
     fun a b hab ↦ (D.targetParameter_strictAnti τ).injective (by simpa using hab)
