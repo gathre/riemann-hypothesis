@@ -130,6 +130,8 @@ height `h < N`, a direction `k < h` of that height, a place `τ` and a row `b`. 
 abbrev DirectionVar (Φ n' : Type) (N : ℕ) : Type := (Σ h : Fin N, Fin h) × Φ × n'
 
 omit [DecidableEq n'] in
+/-- The number of direction variables with heights below `card n'` is at most
+`card Φ * card n' ^ 3`. -/
 lemma card_directionVar_le : card (DirectionVar Φ n' (card n')) ≤ card Φ * card n' ^ 3 := by
   have h_pairs : card (Σ h : Fin (card n'), Fin h) ≤ card n' * card n' := by
     simpa using sum_le_card_nsmul univ (fun h : Fin (card n') ↦ (h : ℕ)) _ fun h _ ↦ h.isLt.le
@@ -435,6 +437,8 @@ noncomputable def deductionAt [Fact d.Prime] (e : ℕ) : ℝ :=
   if e ∈ partnerExponents d p then ∑ τ : Φ, deductionTerm p κ N ∅ τ (pr e τ) e else 0
 
 omit [Fintype Φ] in
+/-- Erasing the columns of height one at no marked places leaves the diagrams `κ`
+unchanged. -/
 lemma eraseHeightOne_empty : eraseHeightOne κ ∅ = κ := by
   ext τ h
   simp [eraseHeightOne]
@@ -473,6 +477,7 @@ lemma boxes_eq_sum :
   simp only [boxes, heightOneColumns, lowBoxCount, ← Nat.cast_add, ← Nat.cast_sum,
     ← sum_add_distrib, ← h_split]
 
+/-- For any `e : ℕ`, the divisibility deduction term `deductionAt d p pr κ N e` is nonnegative. -/
 lemma deductionAt_nonneg [Fact d.Prime] (e : ℕ) : 0 ≤ deductionAt d p pr κ N e := by
   simp only [deductionAt, deductionTerm_empty]
   positivity
