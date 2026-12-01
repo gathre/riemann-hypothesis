@@ -239,6 +239,8 @@ def hermitianPart (b : Matrix Unit Unit (𝔸 E)) : selfAdjoint (Matrix Unit Uni
 def radicalPoint (p : RadicalCoord E r) : G E t' := X.radicalElement p.1 p.2.val
 
 omit [WeilData E] in
+/-- For a CM field `E` and a `1 × 1` adelic matrix `b`, the underlying matrix of
+`hermitianPart b` is `toAdele (2⁻¹ : E) • (b + bᴴ)`. -/
 lemma coe_hermitianPart (b : Matrix Unit Unit (𝔸 E)) :
     (hermitianPart b).val = toAdele (2⁻¹ : E) • (b + bᴴ) := by
   simp [hermitianPart, star_eq_conjTranspose, star_toAdele, smul_add]
@@ -304,10 +306,16 @@ lemma mem_radicalSubgroup_iff (g : G E t') :
   ⟨fun ⟨⟨c, b⟩, hg⟩ ↦ ⟨c, b, hg⟩,
     fun ⟨c, b, hg⟩ ↦ ⟨(c, hermitianPart b), (radicalPoint_hermitianPart X c b).trans hg⟩⟩
 
+/-- For a splitting `X` of `V'` along `V` (with isotropic line `splittingLine X`) and adelic
+coordinate matrices `c` and `b`, the element `X.radicalElement c b` belongs to
+`radicalSubgroup X`. -/
 lemma radicalElement_mem_radicalSubgroup (c : Matrix r Unit (𝔸 E)) (b : Matrix Unit Unit (𝔸 E)) :
     X.radicalElement c b ∈ radicalSubgroup X :=
   (mem_radicalSubgroup_iff X _).2 ⟨c, b, rfl⟩
 
+/-- For a splitting `X` of `V'` along `V` (with isotropic line `splittingLine X`), the
+radical subgroup `radicalSubgroup X` is closed in `G E t'`, the unitary group of `V'` with
+signs `t'`. -/
 lemma isClosed_radicalSubgroup : IsClosed (radicalSubgroup X : Set (G E t')) :=
   (isClosedEmbedding_radicalPoint X).isClosed_range
 
