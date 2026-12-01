@@ -196,6 +196,8 @@ lemma IsAutomorphic.eq_zero_of_petersson_self (h : V.IsAutomorphic F)
 lemma IsForm.isBoundedMeasurable (hF : V.IsForm e F) : IsBoundedMeasurable F :=
   .of_continuous hF.bounded hF.continuous
 
+/-- For a hermitian space `V` and a type `e`, every automorphic form `F` of type `e` on `V`
+belongs to `L²` with respect to `V.quotMeasure`. -/
 lemma IsForm.memLp (hF : V.IsForm e F) : MemLp F 2 V.quotMeasure :=
   hF.isBoundedMeasurable.memLp_top.mono_exponent le_top
 
@@ -211,6 +213,8 @@ lemma IsForm.comp_mul_right (hF : V.IsForm e F) (a : Gf E n) :
 
 variable (V e)
 
+/-- For a hermitian space `V` and a type `e`, the zero function is an automorphic form
+of type `e` on `V`. -/
 lemma isForm_zero : V.IsForm e 0 where
   toIsAutomorphic := V.isAutomorphic_const 0
   bounded := ⟨0, by simp⟩
@@ -247,6 +251,8 @@ def Form : Type :=
 instance : CoeFun (V.Form e) fun _ : V.Form e ↦ G E s → ℂ := ⟨(·.val)⟩
 
 variable {V e} in
+/-- For a hermitian space `V` and a type `e`, every element `F` of `V.Form e` is a form
+of type `e` on `V`. -/
 lemma Form.isForm (F : V.Form e) : V.IsForm e F := F.property
 
 /-- The linear map that sends a form of type e to its class in L²(Γ\G), taken for the measure
@@ -316,6 +322,8 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] [DecidableEq n]
 theorem one_le_height (g : G E s) : 1 ≤ V.height g :=
   (one_le_inv₀ (V.move g).firstMinimum_pos).mpr firstMinimum_le_one
 
+/-- For a hermitian space `V`, the height `V.height g` is strictly positive for every
+point `g` of `G E s`. -/
 @[simp]
 theorem height_pos (g : G E s) : 0 < V.height g := one_pos.trans_le (one_le_height g)
 
