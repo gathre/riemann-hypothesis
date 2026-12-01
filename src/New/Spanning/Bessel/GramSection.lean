@@ -120,9 +120,13 @@ def sectionMatrix (Z W : 𝔰.FrameMatrix) : Matrix 𝔰.BesselIndex 𝔰.Bessel
 
 lemma mem_openCell {Z : 𝔰.FrameMatrix} : Z ∈ 𝔰.openCell ↔ det Z ≠ 0 ∧ ‖invCorner Z‖ < 1 := Iff.rfl
 
+/-- For a shape `𝔰` and a frame matrix `Z : 𝔰.FrameMatrix`, the last diagonal entry of
+`(Zᴴ)⁻¹` is the conjugate of that of `Z⁻¹`. -/
 lemma invCorner_conjTranspose (Z : 𝔰.FrameMatrix) : invCorner Zᴴ = star (invCorner Z) := by
   simp [invCorner, ← conjTranspose_nonsing_inv]
 
+/-- For a shape `𝔰` and a frame matrix `Z : 𝔰.FrameMatrix`, `Zᴴ` lies in the open cell
+`Ω = 𝔰.openCell` if and only if `Z` does. -/
 lemma conjTranspose_mem_openCell_iff {Z : 𝔰.FrameMatrix} : Zᴴ ∈ 𝔰.openCell ↔ Z ∈ 𝔰.openCell := by
   simp [mem_openCell, invCorner_conjTranspose]
 
@@ -152,10 +156,13 @@ lemma mem_openCell_iff {Z : 𝔰.FrameMatrix} : Z ∈ 𝔰.openCell ↔ 0 < gram
 lemma continuous_gramDiscReal : Continuous (gramDiscReal : 𝔰.FrameMatrix → ℝ) := by
   fun_prop [gramDiscReal, frameDisc, leadingMinor]
 
+/-- For a shape `𝔰`, the cell `Ω = 𝔰.openCell` is an open subset of `𝔰.FrameMatrix`. -/
 lemma isOpen_openCell : IsOpen 𝔰.openCell := by
   rw [show 𝔰.openCell = gramDiscReal ⁻¹' Set.Ioi 0 from Set.ext fun _ ↦ mem_openCell_iff]
   exact isOpen_Ioi.preimage continuous_gramDiscReal
 
+/-- For a shape `𝔰` and a frame matrix `Z` in `Ω = 𝔰.openCell`, the number
+`ν(Z)² = 1 − |ξ(Z)|²` is strictly positive. -/
 lemma oneSubNormSqInvCorner_pos {Z : 𝔰.FrameMatrix} (hZ : Z ∈ 𝔰.openCell) :
     0 < oneSubNormSqInvCorner Z := by
   simpa [oneSubNormSqInvCorner] using (mem_openCell.1 hZ).2
@@ -179,6 +186,8 @@ lemma one_sub_invCorner_mul_mem_slitPlane {Z W : 𝔰.FrameMatrix} (hZ : Z ∈ �
   refine mem_slitPlane_of_norm_lt_one ?_
   grw [norm_neg, norm_mul, (mem_openCell.1 hW).2.le, mul_one, (mem_openCell.1 hZ).2]
 
+/-- For a shape `𝔰` and indices `i` and `j`, the `(i, j)`-entry of `diagLast x` is
+complex differentiable in `x`. -/
 lemma differentiable_diagLast_apply (i j : Fin (𝔰.ϱ + 1)) :
     Differentiable ℂ fun x : ℂ ↦ diagLast (𝔰 := 𝔰) x i j := by
   revert i j
