@@ -337,14 +337,17 @@ lemma deriv_derivWeierstrassP_eq_sumInvPow (hu : u ∉ L.lattice) :
     deriv ℘'[L] u = 6 * L.sumInvPow u 4 := by
   rw [← L.derivWeierstrassPExcept_of_notMem u hu, deriv_derivWeierstrassPExcept_self]
 
+/-- If `u₁ - u₂` belongs to `L.lattice`, then `℘[L] u₁ = ℘[L] u₂`. -/
 lemma weierstrassP_congr (h_sub : u₁ - u₂ ∈ L.lattice) : ℘[L] u₁ = ℘[L] u₂ := by
   simpa only [add_sub_cancel] using L.weierstrassP_add_coe u₂ ⟨u₁ - u₂, h_sub⟩
 
+/-- If `u₁ ∉ L.lattice` and `u₁ - u₂ ∈ L.lattice`, then `L.scaledDisc u₁ = L.scaledDisc u₂`. -/
 lemma scaledDisc_congr (hu₁ : u₁ ∉ L.lattice) (h_sub : u₁ - u₂ ∈ L.lattice) :
     L.scaledDisc u₁ = L.scaledDisc u₂ := by
   have hu₂ : u₂ ∉ L.lattice := fun h ↦ hu₁ (by simpa using add_mem h_sub h)
   simp [scaledDisc, deriv_derivWeierstrassP, hu₁, hu₂, weierstrassP_congr h_sub]
 
+/-- At a point `u` of order two for `L`, `4 * ℘[L] u ^ 3 - L.g₂ * ℘[L] u - L.g₃ = 0`. -/
 lemma IsOrderTwo.weierstrassP_cubic_eq_zero (hu : L.IsOrderTwo u) :
     4 * ℘[L] u ^ 3 - L.g₂ * ℘[L] u - L.g₃ = 0 := by
   rw [← L.derivWeierstrassP_sq u hu.notMem,
@@ -553,6 +556,7 @@ lemma norm_le_one_of_cycle {G : Type*} [Group G] [Finite G] (g : G) {s s' s₀ :
 namespace CMLattice
 variable {d : ℕ} (C : CMLattice d) {D : CMLattice d} {b : ℂ}
 
+/-- The distinguished point `C.t` of a CM lattice `C` has order two. -/
 lemma isOrderTwo_t : C.IsOrderTwo C.t := ⟨C.t_notMem, C.two_t_mem⟩
 
 /-- At the point `t` of a CM lattice the number `s` (see `scaledDisc`) is `a₁⁴ - 64`, where `a₁` is
@@ -569,6 +573,7 @@ lemma one_sub_eq_quadGen_or_conj (hb : b = quadGen d ∨ b = conj (quadGen d)) :
 
 variable [PrimeSevenModEight d]
 
+/-- Both `quadGen d` and its complex conjugate lie in the ring of integers `quadInt d`. -/
 lemma mem_quadInt_of_eq_quadGen_or_conj (hb : b = quadGen d ∨ b = conj (quadGen d)) :
     b ∈ quadInt d := by
   obtain rfl | rfl := hb
