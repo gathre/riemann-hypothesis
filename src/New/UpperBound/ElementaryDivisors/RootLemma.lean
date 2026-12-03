@@ -374,6 +374,7 @@ lemma var_cases (z : Fin k × ZMod N) : z = D.varY D.letter ∨ z = D.varX D.let
 @[simp] lemma sign_varY_letter : D.sign (D.varY D.letter) = -1 := by
   simp only [sign, varY_snd, ↓reduceIte, Int.reduceNeg]
 
+/-- For any letter `s : ZMod N`, the sign `D.sign (D.varY s)` is either `1` or `-1`. -/
 lemma sign_varY_eq_one_or_neg_one (s : ZMod N) :
     D.sign (D.varY s) = 1 ∨ D.sign (D.varY s) = -1 := by
   simp only [sign, varY_snd, ↓reduceIte]
@@ -610,11 +611,15 @@ and `ρ` in the expansion at a finite point, after the shift `t ↦ t + ι_i(r)`
 noncomputable def slope {T : FrobeniusCycle N W R} (D : T.RootAt k) (c : Fin k × ZMod N → ℝ) : ℝ :=
   (c (D.varY D.letter) - c (D.varX D.letter)) / D.card
 
+/-- Multiplying `D.slope c` by `D.card` gives the weight increment
+`c (D.varY D.letter) - c (D.varX D.letter)`. -/
 lemma card_mul_slope [NeZero N]
     {T : FrobeniusCycle N W R} {D : T.RootAt k} {c : Fin k × ZMod N → ℝ} :
     D.card * D.slope c = c (D.varY D.letter) - c (D.varX D.letter) :=
   mul_div_cancel₀ _ D.cast_card_pos.ne'
 
+/-- If `c` has bounded increments on `D`, then its slope `D.slope c` is strictly
+positive. -/
 lemma HasBoundedIncrements.slope_pos [NeZero N] {T : FrobeniusCycle N W R} {D : T.RootAt k}
     {c : Fin k × ZMod N → ℝ} (hc : D.HasBoundedIncrements c) : 0 < D.slope c :=
   div_pos (by linarith [(hc D.letter).1]) D.cast_card_pos
@@ -666,6 +671,8 @@ noncomputable abbrev _root_.New.FrobeniusCycle.iteratedGaussFiltration (T : Frob
   gaussFiltration (gaussFiltration (adicFiltration T.sqrtPrime) fun _ : Unit ↦ ρ)
     fun z : Fin k × ZMod N ↦ c z - v z * ρ
 
+/-- An element `r : R` in `adicFiltration T.sqrtPrime b` embeds into the `b`-level of
+`T.iteratedGaussFiltration c ρ v`. -/
 lemma algebraMap_mem_iteratedGaussFiltration {T : FrobeniusCycle N W R} {c : Fin k × ZMod N → ℝ}
     {ρ b : ℝ} {v : Fin k × ZMod N → ℕ} {r : R}
     (hr : r ∈ adicFiltration T.sqrtPrime b) :
@@ -973,6 +980,7 @@ noncomputable def mergedCoeff {T : FrobeniusCycle N W R} (D : T.RootAt k)
     Polynomial R :=
   uniqueAlgEquiv R Unit (p.coeff (mapDomain D.merge α))
 
+/-- The merged coefficient `D.mergedCoeff α` is additive in the polynomial argument. -/
 lemma mergedCoeff_add {T : FrobeniusCycle N W R} {D : T.RootAt k} (α : Fin k × ZMod N →₀ ℕ)
     (p p' : MvPolynomial (Fin k × ZMod N) (MvPolynomial Unit R)) :
     D.mergedCoeff α (p + p') = D.mergedCoeff α p + D.mergedCoeff α p' := by
