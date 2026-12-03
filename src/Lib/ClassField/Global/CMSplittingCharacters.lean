@@ -741,6 +741,8 @@ variable {ℓ : ℕ} [ThePrime ℓ]
   {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
   {A : ClosurePlace} {v : FinPlace E} (b : Bool) (g : Gal(Ω/E))
 
+/-- For a CM field `E` and natural number `T`, `placesDividing E T` is closed under
+complex conjugation `star` on finite places. -/
 @[simp, grind =]
 lemma star_mem_placesDividing {T : ℕ} : star v ∈ placesDividing E T ↔ v ∈ placesDividing E T := by
   simp [placesDividing]
@@ -750,6 +752,7 @@ lemma star_mem_placesDividing {T : ℕ} : star v ∈ placesDividing E T ↔ v �
 /-- The element `g` if `b` is true, and `(conjGal g)⁻¹ = (c g c)⁻¹` if `b` is false. -/
 noncomputable def idOrConjInv (b : Bool) (g : Gal(Ω/E)) : Gal(Ω/E) := cond b g (conjGal g)⁻¹
 
+/-- Conjugation `conjGal` on `Gal(Ω/E)` by `cmConj` is an involution. -/
 @[simp]
 lemma conjGal_conjGal : conjGal (conjGal g) = g := by
   ext
@@ -760,10 +763,12 @@ lemma cmConj_conjGal_smul (x : Ω) : cmConj.toRingHom (conjGal g • x) = g • 
   -- by definition `conjGal g • x = c (g (c x))`, and `c (c z) = z`
   cmConj_cmConj _
 
+/-- Conjugation `conjGal` on `Gal(Ω/E)` is continuous. -/
 @[fun_prop]
 lemma continuous_conjGal : Continuous (conjGal (E := E)) :=
   continuous_of_equivariant_emb _ cmConj_conjGal_smul
 
+/-- The `ℓ`-adic cyclotomic character on `Gal(Ω/E)` is invariant under `conjGal`. -/
 @[simp]
 lemma cyclotomicChar_conjGal : cyclotomicChar Ω ℓ (conjGal g) = cyclotomicChar Ω ℓ g :=
   cyclotomicChar_eq_of_equivariant ℓ (cmConj_conjGal_smul g)
@@ -792,6 +797,7 @@ noncomputable def conjPlace (A : ClosurePlace) : ValuationSubring Ω := A.comap 
 
 variable {g}
 
+/-- Complex conjugation `conjPlace` on valuation subrings of `Ω` is an involution. -/
 @[simp]
 lemma conjPlace_conjPlace : conjPlace (conjPlace A) = A := by
   ext
