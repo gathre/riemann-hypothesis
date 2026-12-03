@@ -709,6 +709,8 @@ end
 lemma eichlerVectors_unipotentOf (q : 𝔰.UnipotentParams) : eichlerVectors (unipotentOf q) = q.1ᴴ :=
   eichlerVectors_eq_of_coe_eq (coe_unipotentOf_eq_eichlerMatrix q)
 
+/-- For unipotent parameters `q`, `eichlerScalars (unipotentOf q)` equals
+`(2⁻¹ : ℂ) • (q.1 * q.1ᴴ) - skewOfReal q.2`. -/
 lemma eichlerScalars_unipotentOf (q : 𝔰.UnipotentParams) :
     eichlerScalars (unipotentOf q) = (2⁻¹ : ℂ) • (q.1 * q.1ᴴ) - skewOfReal q.2 :=
   eichlerScalars_eq_of_coe_eq (coe_unipotentOf_eq_eichlerMatrix q)
@@ -786,6 +788,7 @@ theorem besselHaar₀_homogeneousBall {ρ : ℝ} (hρ : 0 < ρ) :
   rw [h_volume, h_volume, ← h_ball, ← abs_of_pos (pow_pos hρ _), ← h_det,
     ← addHaar_image_linearMap, Set.image_preimage_eq _ h_surj]
 
+/-- For `ρ > 0`, the Haar measure `𝔰.besselHaar₀` of `homogeneousBall ρ` is nonzero. -/
 lemma besselHaar₀_homogeneousBall_ne_zero {ρ : ℝ} (hρ : 0 < ρ) :
     𝔰.besselHaar₀ (homogeneousBall ρ) ≠ 0 := by
   -- The ball is a neighbourhood of `1`, where ω and μ vanish.
@@ -826,6 +829,7 @@ lemma norm_le_of_mem_homogeneousBall {ρ : ℝ} {u : (𝔰.middleGram (1 : ℂ))
     _ ≤ 1 + ρ + ρ + ρ ^ 2 := by grw [l2_opNorm_conjTranspose, hu_ω, hu_μ]
     _ = (1 + ρ) ^ 2 := by ring
 
+/-- For any real `ρ`, `homogeneousBall ρ` is a compact subset of `besselU0`. -/
 lemma isCompact_homogeneousBall (ρ : ℝ) : IsCompact (homogeneousBall (𝔰 := 𝔰) ρ) :=
   .of_isClosed_subset ((isCompact_U_norm_le ((1 + ρ) ^ 2)).preimage_val
     (isClosed_of_entries_eq_one mem_besselU0_iff_apply)) (isClosed_homogeneousBall ρ)
