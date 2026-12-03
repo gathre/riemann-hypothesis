@@ -74,6 +74,7 @@ variable {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (d : ℕ) [Fact d.
 d ≡ 3 mod 4 it is the character χ_K of K = ℚ(√−d). -/
 def chiK : DirichletCharacter ℤ d := quadraticChar (ZMod d)
 
+/-- For a prime `d` and `n : ℕ`, `chiK d n` equals the Legendre symbol `(n / d)`. -/
 lemma chiK_eq_legendreSym (n : ℕ) : chiK d n = legendreSym d n := by simp [chiK, legendreSym]
 
 /-- The product of `χ`, a character modulo `N`, and the Legendre symbol `(·/d)`, as a character
@@ -124,6 +125,7 @@ lemma sqrtNegD_sq : sqrtNegD d ^ 2 = -d := by
   ext
   simp [mul_pow, ← ofReal_pow]
 
+/-- For `d : ℕ`, `I * √d` in `ℂ` is integral over `ℚ`. -/
 lemma isIntegral_I_mul_sqrt : IsIntegral ℚ (I * (√d : ℂ)) :=
   .of_pow two_pos (by simp [isIntegral_natCast, mul_pow, ← ofReal_pow])
 
@@ -190,6 +192,8 @@ instance : IsQuadraticExtension ℚ (QuadField d) := ⟨finrank_eq_two d⟩
 
 instance : IsCMField (QuadField d) := .ofCMExtension ℚ _
 
+/-- The star operation on `QuadField d` coincides with complex conjugation under the
+embedding into `ℂ`. -/
 @[simp]
 lemma coe_star_eq_conj (y : QuadField d) : ((star y : QuadField d) : ℂ) = starRingEnd ℂ (y : ℂ) :=
   map_star_complex (QuadField d).val y
@@ -228,6 +232,7 @@ def betaK : 𝓞 (QuadField d) where
     simp
     grind [sqrtNegD_sq]
 
+/-- The coercion of `betaK d` to `QuadField d` is `(1 + sqrtNegD d) / 2`. -/
 @[simp]
 lemma coe_betaK : (betaK d : QuadField d) = (1 + sqrtNegD d) / 2 := rfl
 
