@@ -95,6 +95,8 @@ lemma isComplexConj_conjPlus : IsComplexConj (conjPlus E) := isComplexConj_cmCon
 
 lemma conjPlus_mul_self : conjPlus E * conjPlus E = 1 := isComplexConj_conjPlus.mul_self
 
+/-- An element `g : Gal(Ω/E)` is a `q`-Frobenius at `A` if and only if its image
+`toGalPlus E g` in `G_F` is. -/
 lemma isFrob_toGalPlus_iff {A : ClosurePlace} {q : ℕ} {g : Gal(Ω/E)} :
     IsFrob A q (toGalPlus E g) ↔ IsFrob A q g := Iff.rfl
 
@@ -225,6 +227,8 @@ def cyclotomicPlus : Gal(Ω/maximalRealSubfield E) →* ℤ_[ℓ]ˣ :=
   .mk' (fun g : Gal(Ω/maximalRealSubfield E) ↦ cyclotomicChar Ω ℓ (ofGalPlus g)) fun g h ↦ by
     rcases ofGalPlus_mul_eq_or g h with h_mul | h_mul <;> simp [h_mul]
 
+/-- For a prime `ℓ` and CM field `E`, `cyclotomicPlus ℓ E g` equals the `ℓ`-adic
+cyclotomic character of `ofGalPlus g`. -/
 lemma cyclotomicPlus_apply (g : Gal(Ω/maximalRealSubfield E)) :
     cyclotomicPlus ℓ E g = cyclotomicChar Ω ℓ (ofGalPlus g) := rfl
 
@@ -266,16 +270,21 @@ variable (ℓ E) in
 def cyclotomicPlusMod (ν : ℕ) : Gal(Ω/maximalRealSubfield E) →* (ZMod (ℓ ^ ν))ˣ :=
   (Units.map (toZModPow ν).toMonoidHom).comp (cyclotomicPlus ℓ E)
 
+/-- Modulo `ℓ ^ ν`, `cyclotomicPlusMod ℓ E ν g` equals `cyclotomicCharMod Ω (ℓ ^ ν)`
+evaluated at `ofGalPlus g`. -/
 lemma cyclotomicPlusMod_apply (ν : ℕ) (g : Gal(Ω/maximalRealSubfield E)) :
     cyclotomicPlusMod ℓ E ν g = cyclotomicCharMod Ω (ℓ ^ ν) (ofGalPlus g) := by
   simp [cyclotomicPlusMod, cyclotomicCharMod_prime_pow_eq, cyclotomicPlus_apply]
 
+/-- The open subgroup `cyclotomicKerPlus ℓ E ν` is contained in the kernel of
+`cyclotomicPlusMod ℓ E ν`. -/
 lemma cyclotomicKerPlus_le_ker (ν : ℕ) :
     (cyclotomicKerPlus ℓ E ν).toSubgroup ≤ (cyclotomicPlusMod ℓ E ν).ker := by
   intro g hg
   obtain ⟨s, rfl⟩ := (mem_inf.1 hg).left
   simpa [cyclotomicPlusMod_apply] using toGalPlus_mem_cyclotomicKerPlus_iff.1 hg
 
+/-- The kernel of `cyclotomicPlusMod ℓ E ν` is an open subgroup of `G_F`. -/
 lemma isOpen_ker_cyclotomicPlusMod (ν : ℕ) :
     IsOpen ((cyclotomicPlusMod ℓ E ν).ker : Set Gal(Ω/maximalRealSubfield E)) :=
   isOpen_mono (cyclotomicKerPlus_le_ker ν) (cyclotomicKerPlus ℓ E ν).isOpen
