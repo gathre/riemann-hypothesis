@@ -403,6 +403,8 @@ lemma norm_le_one_of_isIntegral {R : Type*} [CommRing R] (ι : R →+* F) {x : R
   (integer.integers (valuation.comap ι)).mem_of_integral hx.tower_top
 
 omit [NumberField E] [CharZero F] in
+/-- For an embedding `σ : E →+* F` into an ultrametric field over `ℚ_p`, every integer
+`x : 𝓞 E` satisfies `‖σ x‖ ≤ 1`. -/
 lemma norm_ringOfIntegers_le (x : 𝓞 E) : ‖σ x‖ ≤ 1 := norm_le_one_of_isIntegral σ x.prop
 
 /-! ### The prime induced by an embedding -/
@@ -429,6 +431,8 @@ lemma isEquiv_placeOfEmb : (valuation.comap σ).IsEquiv ((placeOfEmb σ).valuati
   (isEquiv_valuation_valuationSubring _).trans (IsPlaceOver.of_le_centerPrime le_rfl).isEquiv
 
 omit [CharZero F] in
+/-- An integer `x : 𝓞 E` lies in the prime ideal `placeOfEmb σ` if and only if
+`‖σ x‖ < 1`. -/
 @[simp]
 lemma mem_placeOfEmb (x : 𝓞 E) : x ∈ (placeOfEmb σ).asIdeal ↔ ‖σ x‖ < 1 :=
   mem_maximalIdeal_iff E (valuation.comap σ)
@@ -516,6 +520,8 @@ lemma exists_placeOfEmb_extension :
 `New.exists_placeOfEmb_extension`: continuous, extending `σ`, with values in `ℚ_p(σ E)`. -/
 def placeOfEmbExtension : LocField (placeOfEmb σ) →+* F := (exists_placeOfEmb_extension σ).choose
 
+/-- The extended embedding `placeOfEmbExtension σ : LocField (placeOfEmb σ) →+* F` is
+continuous. -/
 lemma continuous_placeOfEmbExtension : Continuous (placeOfEmbExtension σ) :=
   (exists_placeOfEmb_extension σ).choose_spec.1
 
@@ -531,11 +537,14 @@ lemma valuation_comap_placeOfEmbExtension_isEquiv :
 def adeleExtension : 𝔸f E →+* F :=
   (placeOfEmbExtension σ).comp (evalAt (placeOfEmb σ))
 
+/-- On elements `x : E` embedded diagonally into `𝔸f E`, `adeleExtension σ` agrees with
+`σ`. -/
 @[simp]
 lemma adeleExtension_algebraMap (x : E) : adeleExtension σ x = σ x :=
   let ⟨_, h_ext, _⟩ := (exists_placeOfEmb_extension σ).choose_spec
   h_ext x
 
+/-- The finite-adele extension `adeleExtension σ : 𝔸f E →+* F` is continuous. -/
 @[fun_prop]
 lemma continuous_adeleExtension : Continuous (adeleExtension σ) :=
   (continuous_placeOfEmbExtension σ).comp (by fun_prop)
