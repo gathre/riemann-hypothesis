@@ -166,6 +166,7 @@ lemma taylorVia_theta_eq_expSubst : taylorVia ιₚ C.θ = expSubst (-C.negLogTh
   rw [negLogTheta, neg_neg]
   exact (subst_exp_logOf C.constantCoeff_taylorVia_theta).symm
 
+/-- The derivative of `taylorVia ιₚ C.θ` equals `-(taylorVia ιₚ C.θ * d⁄dX C.negLogTheta)`. -/
 lemma derivative_taylorVia_theta :
     d⁄dX (taylorVia ιₚ C.θ) = -(taylorVia ιₚ C.θ * d⁄dX C.negLogTheta) := by
   rw [negLogTheta, map_neg, mul_neg, neg_neg,
@@ -521,6 +522,7 @@ lemma C_mem_multiSeriesRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) : MvPowerSeries.C
   C.mem_multiSeriesRing_iff.2 ⟨MvPowerSeries.C ⟨c, hc⟩, by
     rw [map_C, subst_C, Subring.subtype_apply]⟩
 
+/-- If `‖c‖ ≤ 1` in `ℂ_[p]`, then `C.multiSeriesRing μ` is closed under scaling by `c`. -/
 lemma smul_mem_multiSeriesRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) (hH : H ∈ C.multiSeriesRing μ) :
     c • H ∈ C.multiSeriesRing μ := by
   rw [smul_eq_C_mul]
@@ -539,6 +541,8 @@ lemma constantCoeff_subst_translatedY_subst (μ : I → X → ℂ_[p]) (G : MvPo
       (fun i : I ↦ C.constantCoeff_translatedY_subst_linearSeries (μ i)) (by simp)
   rwa [subst_sub hy, subst_C, map_sub, constantCoeff_C, sub_eq_zero] at h_sub
 
+/-- Every power series `H ∈ C.multiSeriesRing μ` has constant coefficient of norm at
+most `1`. -/
 lemma norm_constantCoeff_le_of_mem_multiSeriesRing (hH : H ∈ C.multiSeriesRing μ) :
     ‖constantCoeff H‖ ≤ 1 := by
   obtain ⟨G, rfl⟩ := C.mem_multiSeriesRing_iff.1 hH
