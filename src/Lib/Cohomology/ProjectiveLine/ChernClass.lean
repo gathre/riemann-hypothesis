@@ -141,6 +141,7 @@ lemma compatibleRootsOfUnity_ofAdd_one :
     (compatibleRootsOfUnity (A := A) (ℓ := ℓ)).val (Multiplicative.ofAdd 1) = 1 :=
   compatibleRootsOfUnity.property.left
 
+/-- The value of `compatibleRootsOfUnity` at `1 / ℓ` is a root of `cyclotomic ℓ A`. -/
 lemma isRoot_cyclotomic_compatibleRootsOfUnity :
     (cyclotomic ℓ A).IsRoot
       ((compatibleRootsOfUnity (A := A) (ℓ := ℓ)).val (Multiplicative.ofAdd (1 / ℓ))) :=
@@ -377,6 +378,8 @@ def TorsionCoeff.mulClass [HasFlatValues S] (ξ : TotalH P (tateModule g)) :
     TotalH S M.functor →+ TotalH ((abTensor.obj S).obj P) M.functor :=
   (ξ.map (abTensor S)).comp.comp (mapThenComp (abTensor.flip (tateModule g)) M.tateAction.toTotalH)
 
+/-- Expanding `M.mulClass ξ y` as the cup-product composition of `TotalH.map (abTensor S) ξ`
+and `M.tateAction.toTotalH` applied to `y`. -/
 lemma TorsionCoeff.mulClass_apply [HasFlatValues S] (ξ : TotalH P (tateModule g))
     (y : TotalH S M.functor) :
     M.mulClass ξ y = TotalH.comp (TotalH.map (abTensor S) ξ)
@@ -656,6 +659,7 @@ lemma add_rowUnit_eq {q' : projLine B'} {a : Bˣ} {b : B'ˣ}
 /-- The point (x : 1) of the projective line over B. -/
 def affinePt (x : B) : projLine B := ⟨⟦(x - 1, 1)⟧⟩
 
+/-- Applying `projLine.map f` to `affinePt x` yields `affinePt (f x)`. -/
 lemma map_affinePt (x : B) : projLine.map f (affinePt x) = affinePt (f x) := by
   change (⟨⟦(f (x - 1), f 1)⟧⟩ : projLine B') = affinePt (f x)
   simp [affinePt]
@@ -668,6 +672,7 @@ lemma isUnit_unimodularRow_affinePt_iff {x : B} :
     simpa [affinePt] using congrArg Prod.fst h_ε
   rw [← ε.isUnit_units_mul, ← h_fst]
 
+/-- The map `affinePt : B → projLine B` is injective. -/
 lemma affinePt_injective : Function.Injective (affinePt (B := B)) := by
   intro x y
   simp [affinePt, projLine, projLineSetoid, Quotient.eq]
@@ -1079,6 +1084,7 @@ def lineBasis : ∀ i : Bool, H (restrictAlong (elementsProj (projLineAlong g)) 
   | false => M.cupClass
 
 
+/-- For a torsion coefficient `M`, `M.lineBasis false` is `M.cupClass`. -/
 lemma lineBasis_false : M.lineBasis false = M.cupClass := rfl
 
 /-- The projective line formula `H(ℙ¹ × S) = H(S) ⊕ η H(S)`: the classes `1` and `η` are a basis
