@@ -244,6 +244,8 @@ def radicalCenter : AddChar (Matrix p p (𝔸 E)) (G E s) where
   map_zero_eq_one' := ext_adeleMatrix (by simp [radicalElement])
   map_add_eq_mul' := by simp [radicalElement_mul]
 
+/-- For a splitting `H` and an adelic matrix `M`, the matrix of `H.radicalCenter M` is
+`1 + H.kAdelic * (M - Mᴴ) * H.lCoord`. -/
 @[simp]
 lemma adeleMatrix_radicalCenter (M : Matrix p p (𝔸 E)) :
     (H.radicalCenter M).adeleMatrix = 1 + H.kAdelic * (M - Mᴴ) * H.lCoord := by
@@ -271,6 +273,8 @@ lemma mul_radicalCenter {g : G E s} {c : Matrix p p (𝔸 E)} (h : H.ActsOnFrame
   simp [← g.adeleMatrix.mul_assoc, h, h_adj, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc,
     Matrix.mul_add, Matrix.add_mul]
 
+/-- If `M` is a rational matrix in `ratMatrices E p p`, then `H.radicalCenter M` lies
+in the rational points `W.Γ`. -/
 @[simp]
 lemma radicalCenter_mem {M : Matrix p p (𝔸 E)} (hM : M ∈ ratMatrices E p p) :
     H.radicalCenter M ∈ W.Γ := by
@@ -279,6 +283,7 @@ lemma radicalCenter_mem {M : Matrix p p (𝔸 E)} (hM : M ∈ ratMatrices E p p)
   simpa only [Matrix.map_zero _ (map_zero _), Matrix.mul_zero] using
     H.radicalElement_mem_Gamma 0 ⟨-(j * 2 : E) • a, Matrix.ext fun i k ↦ by simp⟩
 
+/-- For a splitting `H`, the map `H.radicalCenter` on adelic matrices is continuous. -/
 @[fun_prop]
 lemma continuous_radicalCenter : Continuous H.radicalCenter := by
   change Continuous fun M : Matrix p p (𝔸 E) ↦ H.radicalElement 0 (-toAdele (j * 2 : E) • M)
