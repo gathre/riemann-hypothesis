@@ -286,13 +286,16 @@ lemma exists_enorm_sq_mul_eq {q : ℝ≥0∞} (hq_ne : q ≠ 0) (hq_fin : q ≠ 
 between. -/
 noncomputable def besselCutoff (R t : ℝ) : ℝ := max 0 (min 1 (2 - 2 * t / R))
 
+/-- For real numbers `R` and `t`, `besselCutoff R t` lies in `[0, 1]`. -/
 lemma besselCutoff_mem_Icc (R t : ℝ) : besselCutoff R t ∈ Icc (0 : ℝ) 1 :=
   ⟨le_max_left .., max_le zero_le_one (min_le_left ..)⟩
 
+/-- For `R > 0` and `t ≤ R / 2`, `besselCutoff R t` equals `1`. -/
 lemma besselCutoff_eq_one {R t : ℝ} (hR : 0 < R) (ht : t ≤ R / 2) : besselCutoff R t = 1 := by
   have h_le : 2 * t / R ≤ 1 := (div_le_one hR).2 (by linarith)
   rw [besselCutoff, min_eq_left (by linarith), max_eq_right zero_le_one]
 
+/-- For `R > 0` and `R ≤ t`, `besselCutoff R t` equals `0`. -/
 lemma besselCutoff_eq_zero {R t : ℝ} (hR : 0 < R) (ht : R ≤ t) : besselCutoff R t = 0 := by
   have h_ge : 2 ≤ 2 * t / R := (le_div_iff₀ hR).2 (by linarith)
   exact max_eq_left (min_le_of_right_le (by linarith))
@@ -315,6 +318,8 @@ section
 
 omit [DecidableEq I]
 
+/-- The cut `besselCut b F y` multiplies `F y` by `besselCutoff` of radius
+`b ^ (6 * 𝔰.n + 2)` at `besselLength y`. -/
 lemma besselCut_apply (y : 𝔰.G₁) :
     besselCut b F y = besselCutoff (b ^ (6 * 𝔰.n + 2)) (besselLength y) • F y := rfl
 
