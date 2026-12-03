@@ -775,6 +775,7 @@ lemma push_comp : push N (β ≫ β') n x = push N β' n (push N β n x) := by s
 def mapHom (F M N : AbFunctor C) (n : ℕ) : (M ⟶ N) →+ H N F n →+ H M F n :=
   AddMonoidHom.mk' (fun α : M ⟶ N ↦ map F α n) (by simp [map, mk₀_add])
 
+/-- Pullback along `α : M ⟶ N` commutes with pushforward along `β : F ⟶ G` in `H^n`. -/
 lemma map_push : map G α n (push N β n x) = push M β n (map F α n x) := by simp [map, H.push]
 
 /-- For a ring R acting on F and α: M → N, the pull-back Ext^n(N,F) → Ext^n(M,F) as an R-linear
@@ -782,6 +783,7 @@ map. -/
 def mapₗ (F : AbFunctor C) [CoeffAction R F] (α : M ⟶ N) (n : ℕ) : H N F n →ₗ[R] H M F n :=
   { map F α n with map_smul' r := map_push α (CoeffAction.act r : End F).asHom }
 
+/-- Applying `mapExactFunctor` along `restrictAlong (𝟭 C)` leaves `x` unchanged. -/
 lemma mapExactFunctor_restrictAlong_id : x.mapExactFunctor (restrictAlong (𝟭 C)) = x :=
   x.id_mapExactFunctor
 
@@ -813,6 +815,7 @@ lemma Comparison.pull_push (β : c.functor ⋙ G ⟶ G') (γ : F ⟶ G) (γ' : F
     rw [h_push, ← H.push_comp, h, H.push_comp, H.map_push]
   apply h_unfold
 
+/-- Pulling back along the identity comparison `Comparison.id F` agrees with `H.map F α`. -/
 @[simp]
 lemma Comparison.id_pull : (id F).pull α = H.map F α := by
   ext n x
