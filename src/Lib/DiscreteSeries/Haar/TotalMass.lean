@@ -129,6 +129,7 @@ lemma measurePreserving_normSq_sphereDensity [Nonempty κ] :
 as `New.gramCoords`. -/
 noncomputable def outerCoords (w : n → ℂ) : Matrix n n ℝ := skewCoords (I • vecMulVec w (star w))
 
+/-- The outer-product coordinate map `outerCoords : (n → ℂ) → Matrix n n ℝ` is continuous. -/
 @[fun_prop]
 theorem continuous_outerCoords : Continuous (outerCoords : (n → ℂ) → Matrix n n ℝ) :=
   skewCoords.continuous_of_finiteDimensional.comp (by fun_prop)
@@ -363,6 +364,7 @@ variable {n : Type} [Fintype n] [DecidableEq n] {J : Matrix n n ℂ} [IsHermitia
   {S : Type} [Group S] [MeasurableSpace S]
 
 omit [IsHermitianInvolution J] in
+/-- The identity monoid homomorphism on `U J` is a proper map. -/
 theorem IsProperMap.monoidHom_id : IsProperMap (MonoidHom.id (U J)) := by simp
 
 /-- The distance on `U J` is the operator norm of the difference of matrices. -/
@@ -373,6 +375,8 @@ instance : ProperSpace (U J) where
   isCompact_closedBall x r :=
     isClosedEmbedding_U.isCompact_preimage (isCompact_closedBall (x : Matrix n n ℂ) r)
 
+/-- For any real `T`, the operator-norm ball `{y : U J | ‖(y : Matrix n n ℂ)‖ ≤ T}` is
+compact. -/
 theorem New.isCompact_U_norm_le (T : ℝ) : IsCompact {y : U J | ‖(y : Matrix n n ℂ)‖ ≤ T} := by
   simpa [Set.preimage] using
     isClosedEmbedding_U.isCompact_preimage (isCompact_closedBall (0 : Matrix n n ℂ) T)
