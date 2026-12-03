@@ -316,6 +316,8 @@ lemma extendToAdeles_of_mem {z : 𝔸 E} (hz : z.2 ∈ integralOff T) :
     extendToAdeles T r F z = F (fun v : InfinitePlace E ↦ r v * z.1 v, evalPlaces T z.2) := by
   simp [extendToAdeles, hz]
 
+/-- For a finite set `T` of finite places, `extendToAdeles T r F z` vanishes when the
+finite component `z.2` does not lie in `integralOff T`. -/
 lemma extendToAdeles_of_notMem {z : 𝔸 E} (hz : z.2 ∉ integralOff T) :
     extendToAdeles T r F z = 0 := by simp [extendToAdeles, hz]
 
@@ -533,6 +535,8 @@ noncomputable def poissonConst (a : ℕ) : ℝ :=
   volÔ E / ∏ v : InfinitePlace E, S.frameScaleSq v a ^ 2
 
 omit [WeilData E] in
+/-- For filling data `S` and `a : ℕ`, the Poisson constant `S.poissonConst a` is
+nonnegative. -/
 lemma poissonConst_nonneg (a : ℕ) : 0 ≤ S.poissonConst a :=
   div_nonneg (by positivity) (by positivity)
 
@@ -802,6 +806,7 @@ noncomputable def decayConst : ℝ :=
   ∏ v : InfinitePlace E,
     𝔰.scaledVolumeRatio * (|S.realM v| ^ (2 * 𝔰.ϱ + 1) / (S.M * S.N)) ^ (𝔰.k - 𝔰.n ^ 7)
 
+/-- For filling data `S`, the decay constant `S.decayConst` is nonnegative. -/
 lemma decayConst_nonneg : 0 ≤ S.decayConst := by
   have ratio_pos : 0 < 𝔰.scaledVolumeRatio := by simp [Shape.scaledVolumeRatio, pi_pos]
   unfold decayConst
@@ -864,10 +869,13 @@ noncomputable def headProduct {A : Finset Eˣ} {i : ℕ} (p : Fin i → A) (j : 
   ∏ a ∈ range j, (padTuple (fun l : Fin i ↦ (p l : Eˣ)) 1 a : Eˣ)
 
 omit [CMType E] [WeilData E] in
+/-- For a tuple `p : Fin i → A` of units and `j : ℕ`, `headProduct p j` is nonzero. -/
 lemma headProduct_ne_zero {A : Finset Eˣ} {i : ℕ} (p : Fin i → A) (j : ℕ) : headProduct p j ≠ 0 :=
   prod_ne_zero_iff.2 fun _ _ ↦ Units.ne_zero _
 
 omit [WeilData E] [T.StarStable] in
+/-- If every unit in `A` lies in `ratIntegralOff T`, then `headProduct p j` also lies
+in `ratIntegralOff T`. -/
 lemma headProduct_mem_ratIntegralOff {A : Finset Eˣ} (hA : ∀ t ∈ A, (t : E) ∈ ratIntegralOff T)
     {i : ℕ} (p : Fin i → A) (j : ℕ) : headProduct p j ∈ ratIntegralOff T := by
   simp [headProduct, hA, padTuple, prod_mem, apply_dite, -Subring.mem_comap]
