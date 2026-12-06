@@ -129,11 +129,13 @@ variable (K) in
 def chosenRoot : K := Classical.epsilon fun x : K ↦ P.aeval x = 0
 
 omit [Finite k] in
+/-- If `P : k[X]` has a root in `K`, then `chosenRoot K P` is a root of `P` in `K`. -/
 theorem aeval_chosenRoot {P : k[X]} {x : K} (hx : P.aeval x = 0) :
     P.aeval (chosenRoot K P) = 0 :=
   Classical.epsilon_spec (p := fun x : K ↦ P.aeval x = 0) ⟨x, hx⟩
 
 omit [Finite k] in
+/-- For `a : k`, `chosenRoot K (X - C a)` is `algebraMap k K a`. -/
 theorem chosenRoot_X_sub_C (a : k) : chosenRoot K (X - C a) = algebraMap k K a := by
   have h_root : (X - C a).aeval (chosenRoot K (X - C a)) = 0 :=
     aeval_chosenRoot (x := algebraMap k K a) (by simp)
@@ -330,6 +332,7 @@ lemma thetaChar_charName (χ : MulChar k ℂ) (y : k) :
 
 variable {T}
 
+/-- If `χ ^ M = 1` for `χ : MulChar k ℂ`, then `(charName T χ).val ^ M = 1`. -/
 lemma charName_pow_eq_one {χ : MulChar k ℂ} {M : ℕ} (hχ : χ ^ M = 1) :
     (charName T χ).val ^ M = (1 : k) := by
   simp [← val_pow_eq_pow_val, ← map_pow, hχ]
@@ -378,6 +381,8 @@ lemma isCuspidal_greenTau : (greenTau T P).IsCuspidal := by
   · simpa [blockAverage] using isCuspidal_greenCuspidal _ a b ha hb
   · simp
 
+/-- For a similarity class `c` whose dimension differs from `P.natDegree`,
+`greenTau T P c = 0`. -/
 lemma greenTau_eq_zero_of_dim_ne (c : SimClass k) (hc : c.dim ≠ P.natDegree) :
     greenTau T P c = 0 := by
   simp [hc, greenTau]
