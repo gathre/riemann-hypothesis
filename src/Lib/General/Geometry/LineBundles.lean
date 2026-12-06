@@ -281,6 +281,8 @@ lemma landsIn_iInf {V : κ → X.Opens} (p : Y ⟶ X) [Finite κ] :
 
 lemma isOpenCover_top : IsOpenCover fun _ : Unit ↦ (⊤ : Y.Opens) := iSup_const
 
+/-- Pulling back an open cover `V` of `X` along a morphism `p : Y ⟶ X` yields an open
+cover of `Y`. -/
 lemma isOpenCover_preimage {V : κ → X.Opens} (hV : IsOpenCover V) (p : Y ⟶ X) :
     IsOpenCover fun i : κ ↦ p ⁻¹ᵁ V i := p.iSup_preimage_eq_top hV
 
@@ -622,6 +624,7 @@ lemma isUnit_transition {i j : ι} {t : Spec A ⟶ X} (hi : LandsIn t (K.opens i
 @[simp]
 lemma pull_comp : K.pull (q ≫ p) = (K.pull p).pull q := rfl
 
+/-- Pulling back `K` along the identity morphism `𝟙 X` leaves `K` unchanged. -/
 @[simp]
 lemma pull_id : K.pull (𝟙 X) = K := rfl
 
