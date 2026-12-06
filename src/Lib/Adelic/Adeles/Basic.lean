@@ -153,6 +153,7 @@ lemma FinPlace.one_le_q : 1 ≤ w.q := w.one_lt_q.le
 
 lemma FinPlace.q_pos : 0 < w.q := zero_lt_one.trans w.one_lt_q
 
+/-- For a finite place `w` of `E`, the residue-field cardinality `w.q` is nonzero. -/
 lemma FinPlace.q_ne_zero : w.q ≠ 0 := w.q_pos.ne'
 
 /-- The four consequences of `1 < w.q` for the order `w.q` of the residue field at `w`, collected
@@ -422,6 +423,8 @@ instance : InvolutiveStar (FinPlace E) where
 from its complex conjugate. -/
 abbrev FinPlace.IsSplit (w : FinPlace E) : Prop := star w ≠ w
 
+/-- An integer `x : 𝓞 E` belongs to `(star w).asIdeal` if and only if `star x` belongs
+to `w.asIdeal`. -/
 @[simp]
 lemma mem_star_place {w : FinPlace E} {x : 𝓞 E} : x ∈ (star w).asIdeal ↔ star x ∈ w.asIdeal := .rfl
 
@@ -557,6 +560,7 @@ lemma residue_eq_iff_valuation_sub_lt_one {F Γ : Type*} [Field F] [LinearOrdere
     algebraMap (𝓞 E) (ResField w) x = 0 ↔ x ∈ w.asIdeal :=
   residue_eq_iff_valuation_sub_lt_one.trans (by simp [valuation_lt_one_iff_mem])
 
+/-- For any `γ`, the strict valuation ball `{x : LocField w | v x < γ}` is open. -/
 lemma isOpen_v_lt (γ : WithZero (Multiplicative ℤ)) : IsOpen {x : LocField w | v x < γ} :=
   isOpen_lt continuous_v (by fun_prop)
 
@@ -583,6 +587,7 @@ instance : ProperSpace (LocField w) :=
 instance compactSpace_LocInt : CompactSpace (LocInt w) :=
   properSpace_iff_compactSpace_integer.mp inferInstance
 
+/-- The local ring of integers `LocInt w` is a compact subset of `LocField w`. -/
 lemma isCompact_LocInt : IsCompact (LocInt w : Set (LocField w)) :=
   isCompact_iff_compactSpace.mpr (compactSpace_LocInt w)
 
@@ -598,6 +603,7 @@ instance : Fact (∀ w : FinPlace E, IsOpen (LocInt w).carrier) :=
 lemma isCompact_Ô : IsCompact (Ô E : Set (𝔸f E)) :=
   FiniteAdeleRing.isCompact_integralAdeles (R := 𝓞 E) (K := E)
 
+/-- The ring of integral finite adeles `Ô E` is an open subset of `𝔸f E`. -/
 lemma isOpen_Ô : IsOpen (Ô E : Set (𝔸f E)) := FiniteAdeleRing.isOpen_integralAdeles (𝓞 E) E
 
 @[fun_prop]
