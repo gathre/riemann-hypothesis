@@ -111,6 +111,7 @@ instance isLocalizationAway_p_bPlus : IsLocalization.Away (p : Amax) BPlus := is
 /-- B is the localization of B⁺ at the powers of μ. -/
 instance : IsLocalization.Away (mu : BPlus) Bmax := isLocalization
 
+/-- The prime `p` is a unit in `BPlus`. -/
 @[simp]
 lemma BPlus.isUnit_p : IsUnit (p : BPlus) := mod_cast algebraMap_isUnit (p : Amax)
 
@@ -130,6 +131,7 @@ abbrev OC.toPadicIntAlgHom [Algebra ℤ_[p] R] (f : R →+* OC) : R →ₐ[ℤ_[
       ringHom_ext_of_approx fun b n ↦ ⟨b.appr n, by simp, mem_span_singleton.1 (b.appr_spec n)⟩
     exact congr(($h_eq a).val)⟩
 
+/-- Multiplying `Amax.xiDivP` by `p` yields `xi` in `Amax`. -/
 @[simp ←]
 lemma p_mul_X : p * Amax.xiDivP = xi :=
   -- the root of `p X - ξ` satisfies `p X = ξ` in `A_inf[X] / (p X - ξ)`; map it to the completion
@@ -830,6 +832,7 @@ instance : FaithfulSMul Ainf BPlus := by
   simp_all [Injective, IsHausdorff.eq_iff_smodEq (I := span {↑p, xi}) (M := Ainf),
     mem_span_pow_of_p_pow_dvd, SModEq.sub_mem]
 
+/-- The element `mu` is nonzero in `BPlus`. -/
 lemma BPlus.mu_ne_zero : (mu : BPlus) ≠ 0 := mod_cast ne_zero_of_map constantCoeff_mu_ne_zero
 
 open scoped Classical in
