@@ -176,6 +176,7 @@ lemma map_def :
   unfold map
   exact exists_eq.choose_spec
 
+/-- Applying `map Θ` after `map Φ` on `TotalH N F` agrees with `map (Φ ⋙ Θ)`. -/
 lemma map_map (Θ : (C' ⥤ Ab) ⥤ AbFunctor A) [IsExactFunctor (C' := A) Θ] (x : TotalH N F) :
     map Θ (map Φ x) = map (Φ ⋙ Θ) x := by aesop (add simp mapExactFunctor_mapExactFunctor)
 
@@ -186,6 +187,7 @@ def mapThenComp {K : AbFunctor C'} (u : TotalH (Φ F) K) : TotalH N F →+ Total
 
 variable {Φ Ψ} {x : TotalH M N} (r : R) (y : TotalH N F)
 
+/-- Yoneda composition `TotalH.comp` is associative. -/
 lemma comp_assoc (y : TotalH N F) (z : TotalH F G) : comp (comp x y) z = comp x (comp y z) := by
   -- Both sides are additive in each variable, so reduce to homogeneous classes.
   induction z using DirectSum.induction_on with
@@ -215,8 +217,10 @@ lemma map_of (x : H N F a) :
       DirectSum.of (H (Φ.obj N) (Φ.obj F)) a (x.mapExactFunctor Φ) := by
   simp [map_def]
 
+/-- An exact functor `Φ` maps `homClass f` to `homClass (Φ.map f)`. -/
 lemma map_homClass : map Φ (homClass f) = homClass (Φ.map f) := by simp [mapExactFunctor_mk₀]
 
+/-- An exact functor `Φ` preserves Yoneda composition `TotalH.comp`. -/
 lemma map_comp : map Φ (comp x y) = comp (map Φ x) (map Φ y) := by
   -- Both sides are additive in `x` and `y`, so reduce to homogeneous classes.
   induction x using DirectSum.induction_on with
@@ -255,6 +259,7 @@ lemma of_comp_homClass (x : H M N n) :
     comp (DirectSum.of (H M N) n x) (homClass f) = DirectSum.of (H M F) n (push M f n x) := by
   simp [push]
 
+/-- The degree-zero identity class `homClass (𝟙 N)` is a right identity for `comp`. -/
 @[simp]
 lemma comp_id : comp x (homClass (𝟙 N)) = x := by
   induction x using DirectSum.induction_on with
