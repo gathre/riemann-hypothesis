@@ -77,9 +77,12 @@ lemma fockMoment_zero : fockMoment 0 v = ‖v‖ₑ := by
     ofReal_integral_norm_eq_lintegral_eNorm (Model.integrable v)]
   simp [fockMoment]
 
+/-- Scaling `v` by `c : ℂ` multiplies `fockMoment N v` by `‖c‖ₑ`. -/
 lemma fockMoment_smul : fockMoment N (c • v) = ‖c‖ₑ * fockMoment N v := by
   simp [fockMoment, mul_comm, ← lintegral_const_mul', ← mul_assoc]
 
+/-- Expanding `fockMoment N v` as the Lebesgue integral of `(1 + ‖y‖) ^ N * ‖v y‖`
+against `normalizedVolume ι`. -/
 lemma fockMoment_eq :
     fockMoment N v =
       ∫⁻ y : ι → ℂ, ENNReal.ofReal ((1 + ‖y‖) ^ N * ‖v y‖) ∂normalizedVolume ι := by
