@@ -682,9 +682,11 @@ noncomputable def signBlocksHom (ε : n → ℤˣ) :
       mem_maxCompactU.2 signBlocks_mem_blockDiagAlg⟩)
     fun u v ↦ Subtype.ext <| Subtype.ext <| Units.ext (by simp [signBlocks_mul])
 
+/-- The underlying matrix of `signBlocksHom ε (u, v)` is `signBlocks ε u v`. -/
 theorem coe_signBlocksHom (u : USign (1 : PosIndex ε → ℤˣ)) (v : USign (1 : NegIndex ε → ℤˣ)) :
     (signBlocksHom ε (u, v) : Matrix n n ℂ) = signBlocks ε u v := rfl
 
+/-- The block-diagonal homomorphism `signBlocksHom ε` is continuous. -/
 theorem continuous_signBlocksHom : Continuous (signBlocksHom ε) := by
   rw [continuous_induced_rng, continuous_U_iff_matrix]
   exact continuous_signBlocks (by fun_prop) (by fun_prop)
