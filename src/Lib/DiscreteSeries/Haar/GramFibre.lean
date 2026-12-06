@@ -169,6 +169,8 @@ theorem measurePreserving_mul_add_mul {D : Matrix ι n₁ ℂ} {R : Matrix ι n�
   · simp [sum_norm_sq_eq_re_trace, h_gram]
 
 omit [Fintype n] in
+/-- Characterises the real symmetric Gram coordinates `gramCoords J Y = t` by the matrix
+equation `Yᴴ * J * Y = hermOfReal t`. -/
 theorem gramCoords_eq_iff {Y : Matrix ι n ℂ} {t : Matrix n n ℝ} :
     gramCoords J Y = t ↔ Yᴴ * J * Y = hermOfReal t := by
   refine ⟨fun h ↦ by rw [← h, hermOfReal_gramCoords IsHermitianInvolution.isHermitian], fun h ↦ ?_⟩
