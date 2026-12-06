@@ -173,14 +173,18 @@ lemma homSource_lAdelic : (D.homSource T).lAdelic = ↑T.x⁻¹ ⊗ₖ D.kCoord�
   simp [lAdelic, hom, homSource, Matrix.mul_assoc, map_kronecker, transpose_map, map_J,
     ← mul_kronecker_mul, ← transpose_mul, kCoord]
 
+/-- For splittings `D` and `T`, `(D.homSource T).iAdelic` equals `1 ⊗ₖ D.iCoordᵀ`. -/
 lemma homSource_iAdelic : (D.homSource T).iAdelic = 1 ⊗ₖ D.iCoordᵀ := by
   simp [iAdelic, ratMap, hom, homSource, Matrix.mul_assoc, map_kronecker, transpose_map, map_J_inv,
     map_J, ← mul_kronecker_mul, ← transpose_mul, iCoord]
 
+/-- For splittings `D` and `T`, `(D.homTarget T).kAdelic` equals
+`D.kAdelic ⊗ₖ T.dualFrameᵀ`. -/
 lemma homTarget_kAdelic : (D.homTarget T).kAdelic = D.kAdelic ⊗ₖ T.dualFrameᵀ := by
   simp [kAdelic, hom, homTarget, map_kronecker, transpose_map, map_J, ← mul_kronecker_mul,
     ← transpose_mul, dualFrame]
 
+/-- For splittings `D` and `T`, `(D.homTarget T).iAdelic` equals `D.iAdelic ⊗ₖ 1`. -/
 lemma homTarget_iAdelic : (D.homTarget T).iAdelic = D.iAdelic ⊗ₖ 1 := by
   simp [iAdelic, ratMap, hom, homTarget, map_kronecker, ← mul_kronecker_mul, ← transpose_mul]
 
