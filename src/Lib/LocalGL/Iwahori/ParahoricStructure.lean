@@ -100,6 +100,8 @@ lemma diagGL_mul_permGL (t : n → Rˣ) (σ : Perm n) :
 
 variable {i j : n} (hij : i ≠ j) {F : Type*} [Field F] [Valued F ℤᵐ⁰]
 
+/-- Commutation relation between a permutation matrix `permGL σ` and an elementary
+transvection, deduced from conjugation by `permutationGL σ`. -/
 lemma permGL_mul_transvectionGL (hij : i ≠ j) (a : R) :
     permGL σ * transvectionGL hij a = transvectionGL (σ.injective.ne hij) a * permGL σ := by
   aesop (add simp [Perm.inv_def, transvection, Matrix.single, toMatrix_mul_apply, Matrix.one_apply,
