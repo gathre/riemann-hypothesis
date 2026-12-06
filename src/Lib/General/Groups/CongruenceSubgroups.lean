@@ -128,6 +128,8 @@ def inclMatrix (R : Type*) [Zero R] [One R] (u : m → n) : Matrix n m R :=
 /-- The diagonal complex matrix whose entries are the signs s_i = ±1. -/
 def signMatrix (s : n → ℤˣ) : Matrix n n ℂ := Matrix.diagonal fun i : n ↦ (s i : ℂ)
 
+/-- For a type `n` with decidable equality, the sign matrix of the constant `1` signs
+is the identity matrix `1`. -/
 @[simp]
 lemma signMatrix_one : signMatrix (n := n) 1 = 1 := by simp [signMatrix]
 
@@ -155,6 +157,8 @@ lemma conjTranspose_inclMatrix_mul_mul_inclMatrix [StarRing R] {l p : Type*} [Fi
     Function.comp_id, Function.id_comp]
 
 omit [Fintype n] in
+/-- For a ring homomorphism `f : R →+* S` and a type `n` with decidable equality,
+mapping `f` entrywise over the identity matrix `1` yields `1`. -/
 lemma one_map_ringHom (f : R →+* S) : (1 : Matrix n n R).map f = 1 :=
   Matrix.map_one f f.map_zero f.map_one
 
@@ -167,6 +171,8 @@ entries. -/
 def diagGL : (n → Rˣ) →* GL n R :=
   (Units.map (diagonalRingHom n R).toMonoidHom).comp MulEquiv.piUnits.symm.toMonoidHom
 
+/-- For a finite type `n` with decidable equality, a commutative ring `R`, and unit
+entries `t`, the matrix of `diagGL t` is the diagonal matrix of the `t i`. -/
 @[simp]
 lemma coe_diagGL (t : n → Rˣ) : (diagGL t).val = Matrix.diagonal fun i : n ↦ ↑(t i) := rfl
 
