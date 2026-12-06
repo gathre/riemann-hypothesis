@@ -176,6 +176,8 @@ lemma beta_neg_left : H.β (-x) y = H.β y x := by
     rw [← H.add_left, add_neg_cancel, beta_zero_left]
   exact inv_unique h_inv (beta_mul_beta x y)
 
+/-- For a Heisenberg cocycle `H` on `W` and `x, y : W`, negating the second argument
+swaps the arguments: `H.β x (-y) = H.β y x`. -/
 @[simp]
 lemma beta_neg_right : H.β x (-y) = H.β y x := by rw [← beta_neg_left, neg_neg]
 
@@ -338,15 +340,19 @@ section
 
 omit [μ.IsAddHaarMeasure]
 
+/-- For `v, w` in `Model H` and `x : W`, addition evaluates pointwise: `(v + w) x = v x + w x`. -/
 @[simp]
 lemma add_apply : (v + w) x = v x + w x := rfl
 
+/-- For a complex scalar `c`, `v` in `Model H`, and `x : W`, `(c • v) x = c * v x`. -/
 @[simp]
 lemma smul_apply (c : ℂ) : (c • v) x = c * v x := rfl
 
+/-- The zero element of `Model H` evaluates to `0` at every `x : W`. -/
 @[simp]
 lemma zero_apply : (0 : Model H) x = 0 := rfl
 
+/-- Two elements `v` and `w` of `Model H` are equal if they agree pointwise on `W`. -/
 @[ext]
 lemma ext {v w : Model H} : (∀ x : W, v x = w x) → v = w := Subtype.ext ∘ funext
 
