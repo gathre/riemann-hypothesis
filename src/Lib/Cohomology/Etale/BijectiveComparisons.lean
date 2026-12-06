@@ -672,9 +672,12 @@ lemma isCohomEquiv_iff_isBijective {α : N ⟶ G} :
 
 alias ⟨IsCohomEquiv.bij, Comparison.IsBijective.eqv⟩ := isCohomEquiv_iff_isBijective
 
+/-- If `γ : F ⟶ G` is an isomorphism, then `push N γ n` is bijective. -/
 lemma H.push_bijective_of_isIso {γ : F ⟶ G} (hγ : IsIso γ) (n : ℕ) : Bijective (push N γ n) :=
   bijective_of_isIso ((extFunctorObj N n).map γ)
 
+/-- Composing `pointMap y` with a natural transformation `p : E ⟶ Y` gives
+`pointMap (p A y)`. -/
 lemma pointMap_comp (y : E.obj A) (p : E ⟶ Y) : pointMap y ≫ p = pointMap (p A y) := by
   ext
   apply p.naturality_apply
@@ -739,6 +742,8 @@ lemma isBijective_iff_of_coeff_iso {β : c.functor ⋙ G ⟶ G'} (γ : F ⟶ G) 
   -- the two comparisons differ by the maps induced by `γ` and `γ'`, which are bijective
   simp [IsBijective, bijective_iff_of_comm_sq (c.pull_push β γ γ' w _), push_bijective_of_isIso]
 
+/-- Evaluating `c.homOfValue u x B` at a generator `FreeAddCommGroup.of y` applies
+`c.coeffHom B` to `F.map (u B y).down x`. -/
 lemma homOfValue_app (x : F.obj A) (B : C') (y : Y'.obj B) :
     c.homOfValue u x B (FreeAddCommGroup.of y) = c.coeffHom B (F.map (u B y).down x) := by
   -- by definition the left side is `c.coeffHom B` applied to `F.map (u B y).down x + 0`
