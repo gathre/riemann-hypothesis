@@ -275,6 +275,8 @@ lemma JumpLattice.exists_taylor_expansion_of_mem_stdOrdersPart (hl : 0 < l)
         simp only [add_smul, sum_smul, mul_smul, smul_sum, sum_add_distrib]
         rw [sum_comm]
 
+/-- For nonnegative integer powers `n : ℕ`, the unit action `k.frobEUnit a ^ (n : ℤ)`
+agrees with the integral power `k.frobE a ^ n`. -/
 lemma JumpLattice.frobEUnit_zpow_natCast_smul (a n : ℕ) :
     k.frobEUnit a ^ (n : ℤ) • x = k.frobE a ^ n • x := by
   rw [zpow_natCast, frobEUnit_pow_smul]
