@@ -192,6 +192,8 @@ variable {E : Type*} [Field E] [NumberField E] [IsCMField E] (g : G E s)
 /-- The adelic unitary group `G E s` acts on 𝔸^n through `G.toUnitary`, by its matrix. -/
 instance : DistribMulAction (G E s) (n → 𝔸 E) := .compHom _ toUnitary.toMonoidHom
 
+/-- An element `g : G E s` acts on `x : n → 𝔸 E` by left multiplication by
+`g.adeleMatrix`. -/
 @[simp]
 lemma smul_eq_adeleMatrix_mulVec (x : n → 𝔸 E) : g • x = g.adeleMatrix *ᵥ x := rfl
 
@@ -517,6 +519,7 @@ def IsThetaFunctional : Prop :=
 
 variable {V ℓ ℓ' θ}
 
+/-- Every theta functional `θ` of `V` is invariant under the rational points. -/
 lemma IsThetaFunctional.isRatInvariant (h : V.IsThetaFunctional θ) : V.IsRatInvariant θ := h.1
 
 /-- For a theta functional θ, the mean of |θ(ρ(x) vac)|² over 𝔸^n modulo the rational points
@@ -947,6 +950,7 @@ since `ϱ 0` is the identity. The factor `ϱ 0` makes `V.θ f = f 0` hold by def
 `f x = V.rawTheta (ϱ x f)` is the theta function of `f`. -/
 def θ : 𝒮 V →L[ℂ] ℂ := V.rawTheta ∘L V.ϱ 0
 
+/-- The theta functional `V.θ` coincides with `V.rawTheta`. -/
 lemma theta_eq_rawTheta : V.θ = V.rawTheta := by
   ext
   simp [θ]
@@ -1029,10 +1033,13 @@ lemma rho_apply : V.ϱ y f x = (adelicHeisenberg E s).β x y * f (x + y) := by
     V.heisenbergRep.mul x y f
   simp only [apply_eq_rawTheta, h_mul, map_smul, smul_eq_mul]
 
+/-- Evaluating `V.θ` at `f : 𝒮 V` gives `f 0`. -/
 lemma theta_apply : V.θ f = f 0 := rfl
 
+/-- Addition in `𝒮 V` evaluates pointwise at `x : n → 𝔸 E`. -/
 lemma add_apply : (f + f') x = f x + f' x := map_add (V.rawTheta ∘L V.ϱ x) f f'
 
+/-- Scalar multiplication by `c : ℂ` in `𝒮 V` evaluates pointwise at `x : n → 𝔸 E`. -/
 lemma smul_apply : (c • f) x = c * f x := map_smul (V.rawTheta ∘L V.ϱ x) c f
 
 lemma zero_apply : (0 : 𝒮 V) x = 0 := map_zero (V.rawTheta ∘L V.ϱ x)
