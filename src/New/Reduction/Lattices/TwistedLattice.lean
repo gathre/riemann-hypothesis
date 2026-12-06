@@ -157,6 +157,8 @@ def integralVectors (ι : PrimePadicIso) : Submodule ι.integers V :=
   ⨅ (ξ : T) (_ : L.IsAllowed ι.prime ξ),
     (L.lattice ξ ι).comap ((L.lift ξ).restrictScalars ι.integers)
 
+/-- A vector `y : V` lies in `L.integralVectors ι` if and only if `L.lift ξ y` lies
+in `L.lattice ξ ι` for all allowed twists `ξ`. -/
 lemma mem_integralVectors {L : TwistedLattice V T} {ι : PrimePadicIso} {y : V} :
     y ∈ L.integralVectors ι ↔ ∀ ξ : T, L.IsAllowed ι.prime ξ → L.lift ξ y ∈ L.lattice ξ ι := by
   simp [integralVectors]
@@ -175,6 +177,7 @@ def IndexLe (y : S → V) (δ : ℝ) : Prop :=
 
 variable {L}
 
+/-- The predicate `L.IndexLe y δ` is monotone in `δ`. -/
 lemma IndexLe.mono {y : S → V} {δ δ' : ℝ} (hy : L.IndexLe y δ) (hδ : δ ≤ δ') : L.IndexLe y δ' := by
   obtain ⟨e, he_nonneg, he_sum, hu⟩ := hy
   exact ⟨e, he_nonneg, fun U hU ↦ (he_sum U hU).trans hδ, hu⟩
@@ -343,6 +346,7 @@ def volume (ξ : T) : ℂ := (L.lift ξ).normDet ^ 2
 
 variable {L}
 
+/-- If `L.lift ξ` is injective, then `L.volume ξ` is nonzero. -/
 lemma volume_ne_zero {ξ : T} (h_inj : Function.Injective (L.lift ξ)) : L.volume ξ ≠ 0 := by
   simp [volume, LinearMap.normDet_eq_zero_iff_ker_ne_bot, LinearMap.ker_eq_bot.2 h_inj]
 
