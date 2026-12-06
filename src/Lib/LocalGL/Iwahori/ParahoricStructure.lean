@@ -92,14 +92,17 @@ variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] (σ : Perm n) {O
 to e_{σ(i)}. -/
 abbrev permGL : Perm n →* GL n R := permMatrixHom.toHomUnits
 
+/-- Every permutation matrix `permGL σ` belongs to `intGL n O`. -/
 lemma permGL_mem_intGL : permGL σ ∈ intGL n O := ⟨permGL σ, by aesop⟩
 
+/-- Multiplying `diagGL t` on the right by `permGL σ` conjugates `t` by `σ`. -/
 lemma diagGL_mul_permGL (t : n → Rˣ) (σ : Perm n) :
     diagGL t * permGL σ = permGL σ * diagGL (t ∘ σ) := by
   aesop
 
 variable {i j : n} (hij : i ≠ j) {F : Type*} [Field F] [Valued F ℤᵐ⁰]
 
+/-- Conjugating `transvectionGL hij a` by `permGL σ` shifts the indices by `σ`. -/
 lemma permGL_mul_transvectionGL (hij : i ≠ j) (a : R) :
     permGL σ * transvectionGL hij a = transvectionGL (σ.injective.ne hij) a * permGL σ := by
   aesop (add simp [Perm.inv_def, transvection, Matrix.single, toMatrix_mul_apply, Matrix.one_apply,
@@ -190,6 +193,7 @@ instance : CompactSpace (proIwahori : Subgroup (GL n F)) :=
   isCompact_iff_compactSpace.mp isCompact_residuePreimage
 
 omit [CompactSpace 𝒪[F]] in
+/-- The pro-Iwahori subgroup `proIwahori` of `GL n F` is open. -/
 lemma isOpen_proIwahori : (proIwahori : Subgroup (GL n F)).IsOpen := (residuePreimage ..).isOpen
 
 /-! ### Eigenforms, eigenvectors and characters of the torus -/
@@ -227,6 +231,8 @@ def torusChar {N : ℕ} : (Fin N → Fˣ →* ℂˣ) ≃ ((Fin N → Fˣ) →* �
   (Equiv.mulRight fun i : Fin N ↦ normAbsChar (F := F) ^ i.rev.val).trans
     (Pi.monoidHomMulEquiv (fun _ ↦ Fˣ) (ℂˣ)).symm.toEquiv
 
+/-- Evaluating `torusChar θ` at `Pi.mulSingle i x` gives
+`θ i x * normAbsChar x ^ i.rev.val`. -/
 @[simp]
 lemma torusChar_mulSingle {N : ℕ} {θ : Fin N → Fˣ →* ℂˣ} (i : Fin N) (x : Fˣ) :
     torusChar θ (Pi.mulSingle i x) = θ i x * normAbsChar x ^ i.rev.val := by
