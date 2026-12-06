@@ -217,6 +217,7 @@ lemma g₃_eq : C.g₃ = 4 * ℘[C.periodPair] C.t ^ 3 - C.g₂ * ℘[C.periodPa
 `Λ` equals a₁⁴ − 64. -/
 lemma disc_eq : C.g₂ ^ 3 - 27 * C.g₃ ^ 2 = C.a₁ ^ 4 - 64 := by grind [g₃_eq, a₁_sq, g₂_eq]
 
+/-- For a CM lattice `C` and `l ∈ C.Λ`, `C.translatedX (z + l) = C.translatedX z`. -/
 lemma translatedX_add_of_mem (z : ℂ) {l : ℂ} (hl : l ∈ C.Λ) :
     C.translatedX (z + l) = C.translatedX z := by
   rw [translatedX, translatedX, add_right_comm, C.weierstrassP_add_coe (z + C.t) ⟨l, hl⟩]
@@ -768,6 +769,8 @@ lemma monomialSection_neg_t_ne_zero (b c : ℕ) : C.monomialSection (0, b, c) (-
 /-- The triples (a, b, c) with c ≤ 1 and degree a + 2b + 3c = m. -/
 def spanningExponents (m : ℕ) : Set (ℕ × ℕ × ℕ) := {e : ℕ × ℕ × ℕ | e.2.2 ≤ 1 ∧ monomialDeg e = m}
 
+/-- A triple `(a, b, c)` belongs to `spanningExponents m` if and only if `c ≤ 1` and
+`monomialDeg (a, b, c) = m`. -/
 @[simp]
 lemma mk_mem_spanningExponents {a b c m : ℕ} :
     (a, b, c) ∈ spanningExponents m ↔ c ≤ 1 ∧ monomialDeg (a, b, c) = m := Iff.rfl
