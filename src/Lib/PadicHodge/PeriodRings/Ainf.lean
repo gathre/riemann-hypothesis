@@ -350,6 +350,8 @@ composing with the right inclusion of `Gp p` into `FrobGal`. -/
 instance (priority := 100) FrobGal.galAct : MulSemiringAction (Gp p) A :=
   compHom (M := FrobGal) _ (.inr ..)
 
+/-- The action of `Gp p` on `A` commutes with any `N`-action that commutes with
+`FrobGal`. -/
 @[instance 100]
 lemma FrobGal.smulCommClass_gal [SMulCommClass FrobGal N A] : SMulCommClass (Gp p) N A :=
   SMul.comp.smulCommClass _
@@ -627,6 +629,7 @@ lemma frobEnd_bijective : Bijective (frobEnd : Ainf → Ainf) := by
 /-- Fontaine's `θ : A_inf → O_C` is onto, because `O_C` is absolutely integrally closed. -/
 lemma theta_surjective : Surjective theta := fontaineTheta_surjective_of_isAbsIntegrallyClosed
 
+/-- The Frobenius endomorphism `frobEnd` sends `tau` to `mu`. -/
 @[simp]
 lemma frobEnd_tau : frobEnd tau = mu := by simp [tau, mu_eq, epsTilt]
 
@@ -1001,6 +1004,7 @@ lemma Ainf.isAdicComplete_span_pair (ha : ¬IsUnit a) (hc : ¬IsUnit c) :
   have h_theta : theta (↑p ^ n) = 0 := theta_eq_zero_iff_xi_dvd.mpr h_xi
   exact pow_ne_zero n (NeZero.ne (p : OC)) (by simpa using h_theta)
 
+/-- For any non-unit `a : Ainf`, `Ainf` is `(a)`-adically complete. -/
 lemma Ainf.isAdicComplete_span_singleton (h : ¬IsUnit a) : IsAdicComplete (span {a}) Ainf := by
   simpa using isAdicComplete_span_pair h h
 
