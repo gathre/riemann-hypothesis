@@ -445,6 +445,8 @@ lemma weight_eq_of_coeff_leviTensor_ne_zero {k : ℕ} {O : Type} [CommRing O] (�
   obtain rfl : ∑ l : Fin d, single (j l, i l) 1 = α := by simp_all [leviTensor_apply]
   simp [weight]
 
+/-- Degree-`d` homogeneity of the entries of `leviTensor O τ d`, used in
+`schurMap_apply_monomial` to expand each entry over degree-`d` monomials. -/
 lemma isHomogeneous_leviTensor {k : ℕ} {O : Type} [CommRing O] (τ : Fin k → ℕ) {d : ℕ}
     (i j : Fin d → Fin k) : (leviTensor O τ d i j).IsHomogeneous d := by
   simpa [leviTensor_apply] using isHomogeneous_monomial _ (by simp)
