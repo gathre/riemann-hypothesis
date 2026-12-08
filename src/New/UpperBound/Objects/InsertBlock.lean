@@ -120,6 +120,8 @@ lemma IsSeparated.subset {ι : Type} {X : CentreSystem ι} {h : ℕ} (hX : X.IsS
 
 variable {ι : Type} [DecidableEq ι] {X : CentreSystem ι} {h : ℕ} {B : Finset ι} {c : ι} {y : ℤ}
 
+/-- Union formula `X.entries (insert c B) = X.entries B ∪ X.block c`, used in
+`card_entries`, `IsParam.image_eq_union_and_sign_ne_iff`, and `Rows.lean`. -/
 lemma entries_insert : X.entries (insert c B) = X.entries B ∪ X.block c := by
   rw [entries, entries, biUnion_insert, union_comm (X.block c), union_assoc]
 
