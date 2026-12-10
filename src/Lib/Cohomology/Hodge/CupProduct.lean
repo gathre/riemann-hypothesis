@@ -266,6 +266,9 @@ lemma comp_id : comp x (homClass (𝟙 N)) = x := by
 lemma pullbackAlong_eq_map : pullbackAlong f = DirectSum.map (H.map G f) := by
   aesop (add simp comp_of)
 
+/-- Pulling back along the identity `𝟙 M` fixes every class (`pullbackAlong (𝟙 M) x = x`),
+used in `TorsionCoeff.tateAction_comm`, `comp_etaAt_basePt`, and
+`etaOneClass_eq_zero_of_hasUniversalPoints`. -/
 lemma pullbackAlong_id : pullbackAlong (𝟙 M) x = x := by
   ext
   simp [pullbackAlong_eq_map]
