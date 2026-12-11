@@ -343,6 +343,9 @@ lemma isOpenSubfunctor_offPoints [IsSeparatedFunctor X] {s : Set (X.obj (of k k)
     _ ↔ ∃ z ∈ s.toFinite.toFinset, J z ≤ ker φ.hom := by simp [ComesFromPoints, ← hJ]
     _ ↔ s.toFinite.toFinset.inf J ≤ ker φ.hom := (ker_isPrime φ.hom).inf_le'.symm
 
+/-- For a separated functor `X`, `offDiagonal X` is an open subfunctor, used in
+`exists_isLocalSymbol_of_charts_near_diagonal` and
+`offPoints_whisker_le_preimage_scaledGraph`. -/
 lemma isOpenSubfunctor_offDiagonal [IsSeparatedFunctor X] : IsOpenSubfunctor (offDiagonal X) :=
   isOpenSubfunctor_fieldLocus fun A ⟨x, y⟩ ↦
     (IsSeparatedFunctor.exists_ideal A x y).imp fun _ hJ K φ _ ↦ (hJ K φ).not
