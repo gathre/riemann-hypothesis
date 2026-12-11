@@ -58,6 +58,9 @@ lemma add_le_of_thirteen_mul_cube_le {n B : ℕ} (hn : 0 < n) (hB : 13 * n ^ 3 �
     8 * n ^ 2 + 1 + 4 * n ^ 3 ≤ B := by
   nlinarith
 
+/-- For `0 < n` and `13 * n ^ 3 ≤ B`, one has `8 * n ^ 2 < B`, used in
+`exists_tsum_enorm_irreducibleTerm_le`, `exists_norm_partialKernel_spanStabilizer_le`, and
+`geometricSide`. -/
 lemma eight_mul_sq_lt_of_thirteen_mul_cube_le {n B : ℕ} (hn : 0 < n) (hB : 13 * n ^ 3 ≤ B) :
     8 * n ^ 2 < B :=
   Nat.le_of_add_right_le (add_le_of_thirteen_mul_cube_le hn hB)
