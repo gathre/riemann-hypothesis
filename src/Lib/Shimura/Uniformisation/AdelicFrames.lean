@@ -568,6 +568,9 @@ abbrev BallFibre : Type _ := (ℂ × BallBase n) × ({v : InfinitePlace E // v �
 variable {E n} [DecidableEq n] {V V' : Type} [FinComplexSpace V] [FinComplexSpace V']
   {ℓ : Matrix n n ℂ} {Q : RealVectors E n ≃L[ℝ] V}
 
+/-- A complex scalar acts as `a • z = a.re • z + a.im • Complex.I • z`, used in
+`IsPeriodMap.complexMul`, `isPeriodMap_vecMulVec_sub_one_of_sub_smul_eq`, and
+`exists_continuousLinearMap_of_isPeriodMap`. -/
 lemma smul_eq_re_smul_add_im_smul (a : ℂ) (z : V) : a • z = a.re • z + a.im • Complex.I • z := by
   match_scalars
   simp
