@@ -672,6 +672,9 @@ lemma isCohomEquiv_iff_isBijective {α : N ⟶ G} :
 
 alias ⟨IsCohomEquiv.bij, Comparison.IsBijective.eqv⟩ := isCohomEquiv_iff_isBijective
 
+/-- Pushing forward cohomology along an isomorphism `γ` is bijective in every degree `n`, used in
+`isBijective_iff_of_coeff_iso`, `IsDerivedComplete.cohomology`, and
+`tensorPush_quotient_ne_zero`. -/
 lemma H.push_bijective_of_isIso {γ : F ⟶ G} (hγ : IsIso γ) (n : ℕ) : Bijective (push N γ n) :=
   bijective_of_isIso ((extFunctorObj N n).map γ)
 
