@@ -312,6 +312,9 @@ character of `𝔸f E` for which `Ô E` is self-dual), where `σ = h.lift` is a 
 with `σ (π x) = idem S * x`. -/
 def ReadsAt.ψ (h : ReadsAt S π) : AddChar F ℂ := (selfDualAddChar E).compAddMonoidHom h.lift
 
+/-- The character `h.ψ` satisfies `h.ψ (π z) = selfDualAddChar E (idem S * z)`, used in
+`exists_linear_centreCoeff`, `ReadsAt.hasIntegralConductor_psi`, and
+`ReadsAt.sliceDatum_eq_prod_setIntegral_smul`. -/
 lemma ReadsAt.psi_apply (h : ReadsAt S π) (z : 𝔸f E) : h.ψ (π z) = selfDualAddChar E (idem S * z) :=
   congrArg (selfDualAddChar E) (h.lift_apply z)
 
