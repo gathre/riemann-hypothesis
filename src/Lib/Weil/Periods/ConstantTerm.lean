@@ -122,8 +122,7 @@ lemma pairWeil_homHeisenbergOp [WeilData E]
   simp [pairWeil, homHeisenbergOp, omega_rho, homAtPoint, ↓G.onHom_mulVec, Matrix.mul_assoc,
     ratCoordMatrix_eq]
 
-/-- The determinant of the rational-coordinate matrix of `g` is `g.det`, used in
-`det_eq_one_of_hasDegreeGe_one`, `det_inclX`, and `constTerm_mul_of_mem_unipotent`. -/
+/-- The determinant of the rational-coordinate matrix of `g` is `g.det`. -/
 lemma det_ratCoordMatrix (g : G E t) : (U.ratCoordMatrix g).det = g.det := by
   simpa [ratCoordMatrix_eq] using det_units_conj ..
 
