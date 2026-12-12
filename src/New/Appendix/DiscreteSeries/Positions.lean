@@ -104,9 +104,7 @@ lemma formAdjoint_mul {p : Type} [Fintype p] {κ : p → ℤˣ} [DecidableEq p] 
   simp only [formAdjoint, conjTranspose_mul, Matrix.mul_assoc]
   rw [← Matrix.mul_assoc (signMatrix η) (signMatrix η), signMatrix_mul_self, Matrix.one_mul]
 
-/-- The form adjoint is additive: it sends `A - A'` to the difference of the form adjoints, used in
-`exists_inducedHom_eq`, `formAdjoint_sub_one`, and
-`trace_mul_eq_trace_add_sum_of_inducesOn`. -/
+/-- The form adjoint is additive: it sends `A - A'` to the difference of the form adjoints. -/
 lemma formAdjoint_sub (A A' : Matrix n m ℂ) :
     formAdjoint ε η (A - A') = formAdjoint ε η A - formAdjoint ε η A' := by
   simp only [formAdjoint, conjTranspose_sub, Matrix.mul_sub, Matrix.sub_mul]
