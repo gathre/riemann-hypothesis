@@ -157,8 +157,8 @@ def integralVectors (ι : PrimePadicIso) : Submodule ι.integers V :=
   ⨅ (ξ : T) (_ : L.IsAllowed ι.prime ξ),
     (L.lattice ξ ι).comap ((L.lift ξ).restrictScalars ι.integers)
 
-/-- A vector `y` is integral at `ι` iff `L.lift ξ y ∈ L.lattice ξ ι` for every allowed twist `ξ`,
-used in `mem_integralVectors_targetLattice` and `exists_matrix_elim_mem_lattice`. -/
+/-- A vector `y` is integral at `ι` iff `L.lift ξ y ∈ L.lattice ξ ι` for every allowed twist `ξ`.
+-/
 lemma mem_integralVectors {L : TwistedLattice V T} {ι : PrimePadicIso} {y : V} :
     y ∈ L.integralVectors ι ↔ ∀ ξ : T, L.IsAllowed ι.prime ξ → L.lift ξ y ∈ L.lattice ξ ι := by
   simp [integralVectors]
