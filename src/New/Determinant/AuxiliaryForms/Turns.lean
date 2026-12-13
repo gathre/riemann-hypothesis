@@ -633,6 +633,8 @@ lemma isRamifiedRatio_turnRatio {i j : ℕ} (hi : i < D.m) (hj : j < D.m) :
     D.IsRamifiedRatio (D.turnRatio i j) :=
   ⟨squarePair hi hj, ⟨j + 1, by omega, by omega⟩, isRamified_squarePair hi hj, fun _ ↦ rfl⟩
 
+/-- For every square `(s.1, s.2)` inside the `D.m × D.m` grid, the associated `turnRatio` is a
+ramified ratio. -/
 lemma isRamifiedRatio_turnRatio_of_mem (s : ℕ × ℕ)
     (hs : s ∈ Finset.range D.m ×ˢ Finset.range D.m) : D.IsRamifiedRatio (D.turnRatio s.1 s.2) :=
   isRamifiedRatio_turnRatio (by grind) (by grind)
@@ -804,6 +806,7 @@ def TransfersPeriods (Γ' Γ : TwoGridPath D.m) (k : D.MFoldTwist → ℕ) (c : 
       ∀ Ξ : D.PeriodTriple → ℂ, IsProportional Γ Ψ Ξ →
         IsProportional Γ' Ψ' fun x : D.PeriodTriple ↦ Ξ x / c x.1
 
+/-- A two-grid path trivially transfers periods to itself with trivial scaling factors `1`. -/
 lemma TransfersPeriods.refl (Γ : TwoGridPath D.m) : TransfersPeriods Γ Γ 1 1 :=
   fun N Ψ hΨ ↦ ⟨Ψ, by simpa using hΨ, by simp⟩
 
@@ -863,6 +866,8 @@ lemma isTurn_innerCorner {z : Bool} (hab : a < b) (hb : b < D.m) (ϑ : D.MFoldTw
       exact hg.1 z'
     · rw [update_of_ne (by grind), update_of_ne (by grind), hg.2 j]
 
+/-- Decomposes the set of edges of a two-grid path `Γ` as the union of the edges in its two halves
+`Γ.half z` and `Γ.half !z`. -/
 private lemma edges_eq_union_halves (Γ : TwoGridPath D.m) (z : Bool) :
     Γ.edges = (Γ.half z).edges z ∪ (Γ.half !z).edges !z := by
   cases z <;> simp [TwoGridPath.edges, union_comm]
