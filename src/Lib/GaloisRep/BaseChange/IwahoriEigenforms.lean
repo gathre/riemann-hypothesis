@@ -80,6 +80,8 @@ lemma map_mem_proIwahori_iff_of_isometry (hv : ∀ x : F, v (σ x) = v x) {g : G
     g.map σ ∈ proIwahori ↔ g ∈ proIwahori :=
   map_mem_proIwahori_iff_of_isEquiv (.of_eq (Valuation.ext hv : v.comap σ = v))
 
+/-- By induction on `i`, iterating a valuation-preserving ring endomorphism `σ` preserves the
+valuation `v` at every power `σ ^ i`. -/
 lemma v_ringHom_pow_apply (hv : ∀ x : F, v (σ x) = v x) (i : ℕ) (x : F) :
     v ((σ ^ i) x) = v x := by
   rw [RingHom.coe_pow]
