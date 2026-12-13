@@ -656,6 +656,8 @@ lemma add_rowUnit_eq {q' : projLine B'} {a : Bˣ} {b : B'ˣ}
 /-- The point (x : 1) of the projective line over B. -/
 def affinePt (x : B) : projLine B := ⟨⟦(x - 1, 1)⟧⟩
 
+/-- Because `f` is a ring homomorphism sending `1` to `1` and `x - 1` to `f x - 1`, `projLine.map
+f` commutes with the affine embedding `affinePt`. -/
 lemma map_affinePt (x : B) : projLine.map f (affinePt x) = affinePt (f x) := by
   change (⟨⟦(f (x - 1), f 1)⟧⟩ : projLine B') = affinePt (f x)
   simp [affinePt]
@@ -668,6 +670,8 @@ lemma isUnit_unimodularRow_affinePt_iff {x : B} :
     simpa [affinePt] using congrArg Prod.fst h_ε
   rw [← ε.isUnit_units_mul, ← h_fst]
 
+/-- Two affine points `(x - 1, 1)` and `(y - 1, 1)` lie in the same projective equivalence class
+only when a unit scales `1` to `1`, forcing `x = y`. -/
 lemma affinePt_injective : Function.Injective (affinePt (B := B)) := by
   intro x y
   simp [affinePt, projLine, projLineSetoid, Quotient.eq]
