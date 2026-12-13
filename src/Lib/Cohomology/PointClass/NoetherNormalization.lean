@@ -99,6 +99,8 @@ lemma IsHomogeneousSolution.of_ker {D : Type} [CommRing D] [Algebra k D] (χ : A
 lemma IsHomogeneousSolution.map : IsHomogeneousSolution k g v → IsHomogeneousSolution k g (φ ∘ v) :=
   of_ker 1 φ (by simp)
 
+/-- Because `F` is homogeneous, scaling a solution `φ ∘ v` by `u` scales `aeval (φ ∘ v) F` by a
+power of `u`, so it still vanishes on the homogeneous ideal `g`. -/
 lemma IsHomogeneousSolution.smul (u : C) (h : IsHomogeneousSolution k g v) :
     IsHomogeneousSolution k g (u • φ ∘ v) := by
   intro n F hF h_g
