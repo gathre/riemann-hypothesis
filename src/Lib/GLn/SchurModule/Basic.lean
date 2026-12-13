@@ -730,6 +730,8 @@ lemma diagramWeight_apply (τ : Φ) (i : ℕ) : diagramWeight N κ (τ, i) = (Io
 lemma diagramWeight_add : diagramWeight N (κ + κ') = diagramWeight N κ + diagramWeight N κ' := by
   simp [diagramWeight, smul_sum, sum_add_distrib]
 
+/-- Since `MvPolynomial.map φ` commutes with determinants and preserves the indeterminates, it
+carries each minor polynomial `minor R I` to `minor S I`. -/
 private lemma map_minor {h : ℕ} (I : Fin h → m) :
     MvPolynomial.map φ (minor R I) = minor S I := by
   simp only [minor, RingHom.map_det]
