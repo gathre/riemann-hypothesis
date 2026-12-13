@@ -159,11 +159,15 @@ omit [DecidableEq n] in
 private lemma lowerMask_apply (Z : Matrix n n ℂ) (i j : n) :
     lowerMask ε o Z i j = if o j < o i ∧ ε i = ε j then Z i j else 0 := rfl
 
+/-- Conjugating `Aᴴ` by the diagonal sign matrix `signMatrix ε` multiplies its `(i, j)` entry `conj
+(A j i)` by the signs `ε i` and `ε j`. -/
 private lemma signMatrix_mul_conjTranspose_mul_apply (A : Matrix n n ℂ) (i j : n) :
     (signMatrix ε * Aᴴ * signMatrix ε) i j =
       ((ε i : ℤ) : ℂ) * conj (A j i) * ((ε j : ℤ) : ℂ) := by
   rw [signMatrix, mul_diagonal, diagonal_mul, conjTranspose_apply, star_def]
 
+/-- At parameter `0`, the diagonal `entryMask Eq` term drops out, leaving the skew-Hermitian Lie
+projection `lowerMask ε' o Z - signMatrix ε * (lowerMask ε' o Z)ᴴ * signMatrix ε`. -/
 private lemma lowerLiePart_zero_eq (Z : Matrix n n ℂ) :
     lowerLiePart ε ε' o 0 Z =
       lowerMask ε' o Z - signMatrix ε * (lowerMask ε' o Z)ᴴ * signMatrix ε := by
@@ -236,9 +240,13 @@ theorem exists_borel_chart (L : Matrix n n ℂ →L[ℝ] Matrix n n ℂ) {E : Ma
 variable {ε ε' : n → ℤˣ} {o : n → ℤ} {M X : Type*} [AddCommGroup M] [Module ℂ M]
   [NormedAddCommGroup X] [NormedSpace ℂ X]
 
+/-- Because the identity matrix has `1` on the diagonal, every diagonal character `diagChar w`
+evaluates to `1` at `1`. -/
 private lemma diagChar_one (w : n → ℤ) : diagChar w (1 : Matrix n n ℂ) = 1 := by
   simp only [diagChar, Matrix.one_apply_eq, _root_.one_zpow, prod_const_one]
 
+/-- The identity matrix is block-triangular for any ordering `o` and has determinant `1 ≠ 0`, so it
+lies in the Borel subgroup. -/
 private lemma isBorelMatrix_one : IsBorelMatrix o (1 : Matrix n n ℂ) :=
   ⟨blockTriangular_one, by rw [det_one]; exact one_ne_zero⟩
 
