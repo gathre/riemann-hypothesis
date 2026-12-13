@@ -769,11 +769,14 @@ subgroup. -/
 def lagrangianTheta : V → ℂ :=
   x.exists_generator_thetaSpace.choose
 
+/-- By construction, `x.lagrangianTheta` is chosen as a generator of the one-dimensional theta
+space over `x.latticeOver D.lagrangian`, so it lies in that space. -/
 lemma lagrangianTheta_mem_thetaSpace_lagrangian :
     x.lagrangianTheta ∈ x.automorphyForm.thetaSpace (L := x.latticeOver D.lagrangian)
       x.multiplier :=
   x.exists_generator_thetaSpace.choose.prop
 
+/-- As a chosen generator of the Lagrangian theta space, `x.lagrangianTheta` is nonzero. -/
 lemma lagrangianTheta_ne_zero : x.lagrangianTheta ≠ 0 :=
   fun h_zero ↦ x.exists_generator_thetaSpace.choose_spec.1 (Subtype.ext h_zero)
 
@@ -810,6 +813,8 @@ lemma thetaCoord_mem_thetaSpace_lagrangian :
       fun l : V ↦ x.multiplier l * x.automorphyForm.riemannPhase l (x.torsionLift t) :=
   smul_mem _ _ (thetaShift_mem x.lagrangianTheta_mem_thetaSpace_lagrangian (x.torsionLift t))
 
+/-- Translating `x.thetaCoord t` back by `-x.torsionLift t` recovers a nonzero scalar multiple of
+`x.lagrangianTheta`, so `x.thetaCoord t` cannot vanish. -/
 lemma thetaCoord_ne_zero : x.thetaCoord t ≠ 0 := by
   -- Translating back by `-x.torsionLift t` gives a nonzero multiple of `x.lagrangianTheta`.
   refine ne_of_apply_ne (x.automorphyForm.thetaShift (-x.torsionLift t)) ?_
