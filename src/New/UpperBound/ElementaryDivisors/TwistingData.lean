@@ -71,6 +71,7 @@ def twoBlock (k r : ℕ) (b : Fin k) : ℕ := if (b : ℕ) < r then 0 else 1
 the square root of `p`. It is the unit in which later files state their thresholds for defects. -/
 def defectThreshold (k c : ℕ) : ℕ := 3 * k * c
 
+/-- Because the rank `k` is positive, the defect threshold `3 * k * c` is at least `3 * c`. -/
 lemma three_mul_le_defectThreshold {k : ℕ} (hk : 0 < k) (c : ℕ) : 3 * c ≤ defectThreshold k c :=
   Nat.mul_le_mul_right c (Nat.le_mul_of_pos_right 3 hk)
 
@@ -219,12 +220,16 @@ lemma frobenius_pow_congr (x : W) : (T.p : R) ∣ T.embedding (s + n) x - T.embe
 variable {n r i a a' g x}
 
 omit [NeZero N] in
+/-- In characteristic zero, `T.p` is nonzero in `R`; since `T.sqrtPrime ^ 2 = T.p`, `T.sqrtPrime`
+cannot vanish. -/
 lemma sqrtPrime_ne_zero [CharZero R] : T.sqrtPrime ≠ 0 := by
   intro hw
   have hp : (T.p : R) = 0 := by simp [← T.sqrtPrime_sq, hw]
   exact T.prime.ne_zero (Nat.cast_eq_zero.1 hp)
 
 omit [NeZero N] in
+/-- The residue field of `W` has cardinality `P ^ N > 0` (since `T.prime.ne_zero`), so it is
+finite. -/
 lemma finite_residueField (T : FrobeniusCycle N W R) : Finite (IsLocalRing.ResidueField W) :=
   Nat.finite_of_card_ne_zero (by simp [T.card_residueField, T.prime.ne_zero])
 
