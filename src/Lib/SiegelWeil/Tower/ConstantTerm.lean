@@ -239,6 +239,7 @@ def hermitianPart (b : Matrix Unit Unit (𝔸 E)) : selfAdjoint (Matrix Unit Uni
 def radicalPoint (p : RadicalCoord E r) : G E t' := X.radicalElement p.1 p.2.val
 
 omit [WeilData E] in
+/-- Projects a `1 × 1` adelic matrix `b` onto its Hermitian part `(b + bᴴ) / 2`. -/
 lemma coe_hermitianPart (b : Matrix Unit Unit (𝔸 E)) :
     (hermitianPart b).val = toAdele (2⁻¹ : E) • (b + bᴴ) := by
   simp [hermitianPart, star_eq_conjTranspose, star_toAdele, smul_add]
@@ -304,10 +305,14 @@ lemma mem_radicalSubgroup_iff (g : G E t') :
   ⟨fun ⟨⟨c, b⟩, hg⟩ ↦ ⟨c, b, hg⟩,
     fun ⟨c, b, hg⟩ ↦ ⟨(c, hermitianPart b), (radicalPoint_hermitianPart X c b).trans hg⟩⟩
 
+/-- Every unipotent radical element `X.radicalElement c b` belongs to `radicalSubgroup X` by
+definition of the subgroup. -/
 lemma radicalElement_mem_radicalSubgroup (c : Matrix r Unit (𝔸 E)) (b : Matrix Unit Unit (𝔸 E)) :
     X.radicalElement c b ∈ radicalSubgroup X :=
   (mem_radicalSubgroup_iff X _).2 ⟨c, b, rfl⟩
 
+/-- Since `radicalPoint X` is a closed embedding whose range is `radicalSubgroup X`, the radical
+subgroup is closed in `G E t'`. -/
 lemma isClosed_radicalSubgroup : IsClosed (radicalSubgroup X : Set (G E t')) :=
   (isClosedEmbedding_radicalPoint X).isClosed_range
 
