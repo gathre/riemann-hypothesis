@@ -521,6 +521,8 @@ lemma C_mem_multiSeriesRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) : MvPowerSeries.C
   C.mem_multiSeriesRing_iff.2 ⟨MvPowerSeries.C ⟨c, hc⟩, by
     rw [map_C, subst_C, Subring.subtype_apply]⟩
 
+/-- Because every `p`-adic integer `c` (`‖c‖ ≤ 1`) embeds as a constant series in
+`C.multiSeriesRing μ`, scalar multiplication by `c` preserves `C.multiSeriesRing μ`. -/
 lemma smul_mem_multiSeriesRing {c : ℂ_[p]} (hc : ‖c‖ ≤ 1) (hH : H ∈ C.multiSeriesRing μ) :
     c • H ∈ C.multiSeriesRing μ := by
   rw [smul_eq_C_mul]
