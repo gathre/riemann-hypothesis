@@ -266,14 +266,10 @@ variable (ℓ E) in
 def cyclotomicPlusMod (ν : ℕ) : Gal(Ω/maximalRealSubfield E) →* (ZMod (ℓ ^ ν))ˣ :=
   (Units.map (toZModPow ν).toMonoidHom).comp (cyclotomicPlus ℓ E)
 
-/-- Evaluates the modulo `ℓ ^ ν` cyclotomic character on `maximalRealSubfield E` by lifting `g` via
-`ofGalPlus` and reducing `cyclotomicChar Ω ℓ` modulo `ℓ ^ ν`. -/
 lemma cyclotomicPlusMod_apply (ν : ℕ) (g : Gal(Ω/maximalRealSubfield E)) :
     cyclotomicPlusMod ℓ E ν g = cyclotomicCharMod Ω (ℓ ^ ν) (ofGalPlus g) := by
   simp [cyclotomicPlusMod, cyclotomicCharMod_prime_pow_eq, cyclotomicPlus_apply]
 
-/-- Because `toGalPlus` maps the splitting kernel into `cyclotomicKerPlus`, every element of
-`cyclotomicKerPlus ℓ E ν` acts trivially modulo `ℓ ^ ν` under `cyclotomicPlusMod`. -/
 lemma cyclotomicKerPlus_le_ker (ν : ℕ) :
     (cyclotomicKerPlus ℓ E ν).toSubgroup ≤ (cyclotomicPlusMod ℓ E ν).ker := by
   intro g hg
