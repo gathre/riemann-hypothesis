@@ -168,6 +168,8 @@ private lemma colVector_residueCol
     colVector m x (residueCol m p) = ρ p x :=
   Function.FactorsThrough.extend_apply (fun _ _ h_eq ↦ apply_eq_of_residueCol_eq hx h_eq) _ p
 
+/-- Because `colVector m x` is defined by extending `ρ · x` along `residueCol m` with default value
+`0`, it vanishes at any residue column `c` outside the image of `blockParahoric (min m)`. -/
 private lemma colVector_eq_zero_of_not_exists {c : Fin N → 𝓀[F]}
     (hc : ¬∃ p : blockParahoric (F := F) (N := N) (min m), residueCol m p = c) :
     colVector m x c = 0 :=
