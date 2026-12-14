@@ -456,6 +456,9 @@ def frameProjection {t' : b → ℤˣ} (γ : Matrix b b ℂ → Matrix b b ℂ) 
     Matrix (b ⊕ n) b ℂ :=
   x * (γ (xᴴ * signMatrix (t' ⊕ᵥ s) * x) * (xᴴ * signMatrix (t' ⊕ᵥ s) * fromRows 1 0))
 
+/-- With `J = signMatrix (t' ⊕ᵥ s)`, `frameProjection γ x` is `x * γ (xᴴ * J * x) * xᴴ * J`, which
+is built from `x`, `xᴴ`, constant `J`, and `γ` by matrix multiplication and composition, so
+smoothness of `γ` implies smoothness of `frameProjection γ`. -/
 private lemma contDiff_frameProjection {t' : b → ℤˣ} {γ : Matrix b b ℂ → Matrix b b ℂ}
     (hγ : ContDiff ℝ ∞ γ) : ContDiff ℝ ∞ (frameProjection (t' := t') (s := s) γ) := by
   have hJ : ContDiff ℝ ∞ fun x : Matrix (b ⊕ n) b ℂ ↦ xᴴ * signMatrix (t' ⊕ᵥ s) :=
