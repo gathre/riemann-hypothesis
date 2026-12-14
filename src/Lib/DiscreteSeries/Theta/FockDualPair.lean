@@ -66,6 +66,8 @@ open Matrix Fintype Fock MvPolynomial Finset GlModule
 
 variable {R C ι : Type} [Fintype C] [DecidableEq C] [Fintype ι]
 
+/-- Matches Tau Ceti's oscillator raising operator `oscRaise` for the predicate `η · = 1` with the
+Fock raising operator `raiseOp η a` by splitting on whether `η a = 1`. -/
 private theorem oscRaise_eq (η : R → ℤˣ) (a : R) :
     TauCeti.oscRaise ℂ (fun i ↦ η i = 1) a = raiseOp η a := by
   ext P
