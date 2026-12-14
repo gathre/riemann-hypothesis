@@ -765,6 +765,9 @@ noncomputable def finitePart (V : Space E n s) : Submodule ℂ (𝒮 V) :=
 @[simp]
 lemma vacElem_mem_finitePart : V.vacElem ∈ V.finitePart := subset_span ⟨0, by simp⟩
 
+/-- Since `V.finitePart` is spanned by the finite Heisenberg translates `V.finHeisenbergOp z
+V.vacElem`, a continuous linear operator `L` preserves `V.finitePart` as soon as it maps every such
+generator into `V.finitePart`. -/
 private lemma mapsTo_finitePart_of_translates (L : 𝒮 V →L[ℂ] 𝒮 V)
     (h : ∀ z : n → 𝔸f E, L (V.finHeisenbergOp z V.vacElem) ∈ V.finitePart) :
     Set.MapsTo L V.finitePart V.finitePart :=
