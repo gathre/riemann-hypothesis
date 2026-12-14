@@ -119,14 +119,10 @@ def blockScaling (q : n ≃ Fin k) (p r : ℕ) [Fact p.Prime] : GL n E :=
 
 variable {p r : ℕ} [Fact p.Prime] {l : FinPlace E}
 
-/-- Under the reindexing `q : n ≃ Fin k`, `blockScaling E q p r` is the diagonal matrix with `p` on
-the first `r` coordinates and `1` on the rest. -/
 lemma coe_blockScaling (q : n ≃ Fin k) :
     (blockScaling E q p r).val = diagonal fun i : n ↦ if q i < r then (p : E) else 1 := by
   simp [blockScaling, apply_ite Units.val]
 
-/-- Inverting the diagonal matrix `blockScaling E q p r` replaces the `p` entries on the first `r`
-coordinates by `p⁻¹` and leaves the `1` entries fixed. -/
 lemma coe_blockScaling_inv (q : n ≃ Fin k) :
     (blockScaling E q p r)⁻¹.val = diagonal fun i : n ↦ if q i < r then (p : E)⁻¹ else 1 := by
   simp [blockScaling, ← map_inv, apply_ite Units.val, apply_ite Inv.inv]
@@ -229,8 +225,8 @@ def edgeStep (q : n ≃ Fin k) (p r : ℕ) [Fact p.Prime] {l : FinPlace E} (g : 
 variable {p r : ℕ} [Fact p.Prime] {l : FinPlace E}
 
 omit [Fact p.Prime] in
-/-- A rational prime `p` with `l`-adic valuation `exp (-1) < 1` lies in the prime ideal
-`l.asIdeal`. -/
+/-- If `p` is a uniformizer at `l`, that is, its valuation at `l` is `exp (-1)`, then `p` lies
+in the prime ideal `l.asIdeal`, since its valuation is less than `1`. -/
 lemma natCast_mem_of_valuation_eq (hp : l.valuation E p = exp (-1)) : (p : 𝓞 E) ∈ l.asIdeal :=
   (l.valuation_lt_one_iff_mem (K := E) p).1 (hp.trans_lt (exp_lt_exp.2 (by norm_num)))
 
