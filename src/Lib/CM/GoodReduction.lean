@@ -569,6 +569,8 @@ lemma one_sub_eq_quadGen_or_conj (hb : b = quadGen d ∨ b = conj (quadGen d)) :
 
 variable [PrimeSevenModEight d]
 
+/-- Since `quadGen d` lies in `quadInt d` and `quadInt d` is closed under complex conjugation, both
+`quadGen d` and its conjugate belong to `quadInt d`. -/
 lemma mem_quadInt_of_eq_quadGen_or_conj (hb : b = quadGen d ∨ b = conj (quadGen d)) :
     b ∈ quadInt d := by
   obtain rfl | rfl := hb
