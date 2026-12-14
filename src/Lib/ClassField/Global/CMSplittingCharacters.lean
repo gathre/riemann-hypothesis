@@ -854,6 +854,8 @@ lemma IsFromU1.apply_idOrConjInv (h : IsFromU1 S I χ) (g : Gal(Ω/E)) :
     simp [hη x g hx, hη _ _ hx_conj, inv_mul_eq_div]
   · rfl
 
+/-- Because `locIdele v a` and `locIdele (star v) a'` are trivial away from `v` and `star v`, their
+quotient evaluates to `1` at every place `w` distinct from both `v` and `star v`. -/
 private lemma ideleAt_locIdele_div_star_eq_one (a : (LocField v)ˣ)
     (a' : (LocField (star v))ˣ) {w : FinPlace E} (hw : w ≠ v) (hw' : w ≠ star v) :
     ideleAt w (locIdele v a / locIdele (star v) a') = 1 := by
