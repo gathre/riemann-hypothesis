@@ -551,6 +551,8 @@ lemma conj_inl_sub_one_mul (w : USign (Sum.elim ε (1 : Unit → ℤˣ))) (g : U
   (Units.eq_mul_inv_iff_mul_eq _).1 (conj_inl_sub_one w g)
 
 omit [DecidableEq n] in
+/-- Splitting `W = fromCols A b` into its `n`-column frame `A` and last column `b` turns `Y * W = W
+* fromBlocks D 0 0 0` into the two block equations `Y * A = A * D` and `Y * b = 0`. -/
 private lemma mul_frame_blocks_iff
     {Y W : Matrix (n ⊕ Unit) (n ⊕ Unit) ℂ} {D : Matrix n n ℂ}
     {A : Matrix (n ⊕ Unit) n ℂ} {b : Matrix (n ⊕ Unit) Unit ℂ} (hw : W = fromCols A b) :
