@@ -244,6 +244,8 @@ theorem flenstedJensen_eq_splittingIntegral {g a : Matrix n n ℂ} (ha_acc : (a�
     weightMinors_neg (ha_acc.conjTranspose_mul_mul (GeneralLinearGroup.det_ne_zero _)).det_ne_zero,
     h_inv, conj_weightMinors, mul_one]
 
+/-- Since the block condition `ε i = ε j` is symmetric in `i` and `j`, taking the conjugate
+transpose `Xᴴ` preserves membership in `blockDiagAlg ε`. -/
 lemma DiscreteSeries.conjTranspose_mem_blockDiagAlg {X : Matrix n n ℂ} (hX : X ∈ blockDiagAlg ε) :
     Xᴴ ∈ blockDiagAlg ε :=
   mem_blockDiagAlg.2 fun i j hij ↦ by simp [mem_blockDiagAlg.1 hX j i hij.symm]
