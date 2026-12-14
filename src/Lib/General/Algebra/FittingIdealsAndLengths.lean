@@ -155,6 +155,8 @@ variable {R B S T Z}
 lemma smul_quot_eq_zero_of_dvd (h_dvd : a ∣ p) (b : QuotSpan a) : p • b = 0 := by
   simp [Algebra.smul_def, (Ideal.Quotient.eq_zero_iff_dvd a p).2 h_dvd]
 
+/-- Casting `ℓ ^ M` to `O` identifies the `ℕ`-action `ℓ ^ M • x` on `QuotSpan a` with `O`-scalar
+multiplication, which vanishes whenever `a ∣ (ℓ : O) ^ M`. -/
 lemma Selmer.nsmul_quot_eq_zero {ℓ M : ℕ} (h_dvd : a ∣ (ℓ : O) ^ M) :
     ∀ x : QuotSpan a, ℓ ^ M • x = 0 :=
   mod_cast smul_quot_eq_zero_of_dvd h_dvd
