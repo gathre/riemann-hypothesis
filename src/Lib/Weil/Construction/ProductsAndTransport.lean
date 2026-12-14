@@ -378,6 +378,9 @@ private lemma rho_val {m : Type*} [Fintype m] [DecidableEq m] {r : m → ℤˣ} 
     (W.ϱ x f).val z = (adelicHeisenberg E r).β x z * f.val (z - x) :=
   heisenbergOp_apply (x := z) (v := f) x
 
+/-- Unfolds `W.ω g` into the model operator `weilOp adelicAction g`, giving `(W.ω g f).val x` as
+`weilMultiplier g` times the integral of `f.val y` against the `g`-moved vacuum translate at `x`.
+-/
 private lemma omega_val {m : Type*} [Fintype m] [DecidableEq m] {r : m → ℤˣ} {W : Space E m r}
     (g : G E r) (f : 𝒮 W) (x : m → 𝔸 E) :
     (W.ω g f).val x =
