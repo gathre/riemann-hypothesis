@@ -137,6 +137,8 @@ lemma trace_of_idempotent [CharZero k] (hp : IsIdempotentElem p) :
 attribute [local ext] ext_linearMap
 
 omit [Module.Finite k B] in
+/-- Each `piMatrixUnit i` is idempotent in the block matrix product, and every `k`-algebra
+homomorphism `f` preserves idempotents. -/
 lemma isIdempotentElem_map_piMatrixUnit (f : PiMatrix k d →ₐ[k] B) (i : Fin m) :
     IsIdempotentElem (f (piMatrixUnit i)) :=
   IsIdempotentElem.map (by simp [IsIdempotentElem, ← Pi.single_mul]) f
